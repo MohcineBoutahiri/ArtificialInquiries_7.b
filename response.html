@@ -3,7 +3,7 @@
 <html lang="fr" dir="ltr">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; img-src 'self' data:; connect-src 'self' https://artificialinquiries7b.alwaysdata.net http://127.0.0.1:8085 http://localhost:8085; script-src 'sha256-qvbNMru8HEaM+oII7McLTXLYjqs8/lhbUEXc8UwEx2o='; style-src 'sha256-R5EQQV6LdhSJ8EH6NzB2DD2P6pHz0e/Z6zOd+RqWNTo='">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; img-src 'self' data:; connect-src 'self' https://artificialinquiries7b.alwaysdata.net http://127.0.0.1:8085 http://localhost:8085; script-src 'sha256-su6YjWwgs+jSt8q0NReIEqcGwQQyqW9n8eevpoFq4yk='; style-src 'sha256-R5EQQV6LdhSJ8EH6NzB2DD2P6pHz0e/Z6zOd+RqWNTo='">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="Gestion des réponses Artificial Inquiries avec l’API Omeka S commune." data-i18n-content="app.description">
@@ -990,7 +990,9 @@ body[data-auth=guest] #professor-panel { margin:0; }
       </form>
       <form id="workspace-create-form" class="rsp-form" hidden="">
         <label for="workspace-title" class="rsp-form__label" data-i18n="workspace.newTitle">Titre de la nouvelle enquête</label>
-        <input id="workspace-title" dir="auto" class="rsp-form__input" type="text" required="" maxlength="200">
+        <input id="workspace-title" dir="auto" class="rsp-form__input" type="text" readonly="" maxlength="200">
+        <button id="workspace-preview" class="rsp-button" type="button" data-i18n="workspace.preview">Preview</button>
+        <p id="workspace-preview-details" role="status" dir="auto"></p>
         <label class="rsp-checkbox"><input id="workspace-confirm" type="checkbox" required=""> <span data-i18n="workspace.confirm">J’autorise la création de cette enquête dans Omeka avec mes clés personnelles.</span></label>
         <button class="rsp-button rsp-button--primary" type="submit" data-i18n="workspace.new">Nouvelle enquête</button>
       </form>
@@ -1617,7 +1619,12 @@ body[data-auth=guest] #professor-panel { margin:0; }
     "models.invalid": "Sélection invalide ou contexte périmé. Vérifiez vos choix et rechargez les tâches.",
     "models.confirm": "Confirmez-vous l’enregistrement de ces quatre choix pour l’Enquête courante ?",
     "models.replace": "Recharger remplacera les choix non enregistrés. Continuer ?",
-    "models.working": "Vérification ou enregistrement en cours…"
+    "models.working": "Vérification ou enregistrement en cours…",
+    "workspace.preview": "Afficher un aperçu avant création",
+    "models.needKeys": "Connectez vos clés Omeka personnelles pour continuer.",
+    "models.needSurvey": "Choisissez une enquête dans Mes enquêtes.",
+    "models.readFailed": "Lecture du 6B impossible : actualisez les quatre tâches et vérifiez vos droits.",
+    "models.need6b": "{count}/4 évaluations 6B accessibles. Terminez ou vérifiez le 6B pour cette enquête, puis actualisez. Le 7B choisit quatre exécutants pour les quatre tâches existantes ; il ne crée pas de tâches."
   },
   "en": {
     "nav.menu": "Menu",
@@ -1990,7 +1997,12 @@ body[data-auth=guest] #professor-panel { margin:0; }
     "models.invalid": "Invalid selection or stale context. Check your choices and reload the tasks.",
     "models.confirm": "Save these four choices for the current Survey?",
     "models.replace": "Reloading will replace unsaved choices. Continue?",
-    "models.working": "Validation or saving in progress…"
+    "models.working": "Validation or saving in progress…",
+    "workspace.preview": "Preview before creation",
+    "models.needKeys": "Connect your personal Omeka keys to continue.",
+    "models.needSurvey": "Choose a survey in My surveys.",
+    "models.readFailed": "Unable to read 6B: refresh the four tasks and check your permissions.",
+    "models.need6b": "{count}/4 accessible 6B evaluations. Complete or verify 6B for this survey, then refresh. 7B chooses four executors for the four existing tasks; it does not create tasks."
   },
   "ar": {
     "nav.menu": "القائمة",
@@ -2363,7 +2375,12 @@ body[data-auth=guest] #professor-panel { margin:0; }
     "models.invalid": "اختيار غير صالح أو سياق قديم. تحقق من الاختيارات وأعد تحميل المهام.",
     "models.confirm": "هل تؤكد حفظ هذه الاختيارات الأربعة للاستبيان الحالي؟",
     "models.replace": "ستستبدل إعادة التحميل الاختيارات غير المحفوظة. هل تريد المتابعة؟",
-    "models.working": "جارٍ التحقق أو الحفظ…"
+    "models.working": "جارٍ التحقق أو الحفظ…",
+    "workspace.preview": "معاينة قبل الإنشاء",
+    "models.needKeys": "اتصل بمفاتيح Omeka الشخصية.",
+    "models.needSurvey": "اختر استقصاءً أولاً.",
+    "models.readFailed": "تعذرت قراءة 6B: حدّث المهام وتحقق من الصلاحيات.",
+    "models.need6b": "{count}/4 تقييمات 6B متاحة. أكمل 6B لهذا الاستقصاء ثم حدّث. 7B يختار أربعة منفذين للمهام الموجودة ولا ينشئ مهام."
   }
 };
   const LEGACY_MESSAGES = {
@@ -2731,7 +2748,7 @@ body[data-auth=guest] #professor-panel { margin:0; }
   // 2. Application state — no browser storage, cookies or persistent secrets.
   const state = {
     exportData:null, exportBusy:false, exportGeneration:0, exportStamp:'',
-    coreGeneration: 0, coreBusy: false, coreData: null, modelsDraft: null, modelsGeneration:0, modelsEditVersion:0, modelsServerBusy:false,
+    coreGeneration: 0, coreBusy: false, coreData: null, coreError: null, surveyPreview: null, modelsDraft: null, modelsGeneration:0, modelsEditVersion:0, modelsServerBusy:false,
     modelsLoadScheduled:false, modelSelection:null, modelPreparation:null, modelPermissions:null,
     inputsGeneration: 0, inputsBusy: false,
     provider: 'local', workspace: null, workspaceBusy: false, workspaceGeneration: 0,
@@ -2860,6 +2877,7 @@ body[data-auth=guest] #professor-panel { margin:0; }
     byId('workspace-panel').hidden = !state.professor;
     const workspaceEnabled = state.verified && ['google','github','cas'].includes(state.provider);
     for (const el of byId('workspace-panel').querySelectorAll('button, input, select')) el.disabled = !workspaceEnabled || state.workspaceBusy;
+    byId('workspace-create-form').querySelector('[type=submit]').disabled = !workspaceEnabled || state.workspaceBusy || !state.surveyPreview;
     const busy = state.busy || state.connecting || state.loading || state.dialogLoading;
     byId('test-connection').disabled = busy || state.verified;
     byId('connection-panel').hidden = state.verified;
@@ -3844,6 +3862,14 @@ body[data-auth=guest] #professor-panel { margin:0; }
     return {survey:{id:survey.id}, tasks:data.selected_tasks.map(t=>({id:t.id,uri:t.uri,
       evaluation_id:t.evaluation_id,evaluation_uri:t.evaluation_uri}))};
   }
+  function modelBlockReason() {
+    if (!state.verified) return msg('models.needKeys');
+    if (state.workspaceBusy || state.coreBusy) return msg('core.loading');
+    if (!state.workspace?.selected) return msg('models.needSurvey');
+    if (state.coreError) return {parts:[msg('models.readFailed'),errorMessage(state.coreError)]};
+    if (state.coreData?.status==='confirmed') return msg('core.invalid');
+    return msg('models.need6b', {count:state.coreData?.evaluation_count || 0});
+  }
   function syncModelChoices() {
     const context=modelContext();
     byId('models-load').disabled=!context || state.modelsServerBusy;
@@ -3860,7 +3886,7 @@ body[data-auth=guest] #professor-panel { margin:0; }
     else byId('models-survey').textContent='';
     if (!context) {
       clearModelChoices();
-      paint(byId('models-message'),msg('models.unavailable'));return;
+      paint(byId('models-message'), modelBlockReason());return;
     }
     if (state.modelsDraft && JSON.stringify([state.modelsDraft.survey,state.modelsDraft.tasks])!==JSON.stringify([context.survey,context.tasks])) clearModelChoices();
     if (!state.modelsDraft) {
@@ -4010,7 +4036,7 @@ body[data-auth=guest] #professor-panel { margin:0; }
     const selected = state.workspace?.selected;
     if (!state.professor || !state.verified || !selected || state.coreBusy) return;
     const generation = state.generation, attempt = ++state.coreGeneration;
-    state.coreBusy = true; state.coreData = null; byId('core-four-panel').hidden = false;
+    state.coreBusy = true; state.coreData = null; state.coreError = null; byId('core-four-panel').hidden = false;
     byId('core-four-tasks').replaceChildren();
     paint(byId('core-four-survey'),msg('workspace.selected',{title:selected.title,id:selected.id}));
     paint(byId('core-four-message'),msg('core.loading'));syncControls();
@@ -4022,14 +4048,15 @@ body[data-auth=guest] #professor-panel { margin:0; }
              || data.selected_tasks.length !== 4 || new Set(data.selected_tasks.map(t=>t.id)).size !== 4))) throw appError(msg('core.invalid'));
       state.coreData = data;renderCoreFour(data);
     } catch (error) {
-      if (generation === state.generation && attempt === state.coreGeneration) paint(byId('core-four-message'),errorMessage(error));
+      if (generation === state.generation && attempt === state.coreGeneration) {state.coreError=error;paint(byId('core-four-message'),errorMessage(error));}
     } finally {
       if (generation === state.generation && attempt === state.coreGeneration) {state.coreBusy=false;syncControls();}
     }
   }
   function clearInputs() {
     clearModelChoices();
-    state.coreGeneration += 1; state.coreBusy = false; state.coreData = null;
+    state.coreGeneration += 1; state.coreBusy = false; state.coreData = null; state.coreError = null; state.surveyPreview=null;
+    byId('workspace-title').value=''; byId('workspace-preview-details').textContent=''; byId('workspace-confirm').checked=false;
     byId('core-four-panel').hidden = true;
     for (const id of ['core-four-tasks','core-four-message','core-four-survey']) byId(id).replaceChildren();
     state.inputsGeneration += 1; state.inputsBusy = false;
@@ -4181,13 +4208,29 @@ body[data-auth=guest] #professor-panel { margin:0; }
       event.preventDefault();
       workspaceAction(() => backendRequest('/workspace/select', {method:'POST',body:{survey_id:byId('workspace-select').value ? Number(byId('workspace-select').value) : null}}));
     });
+    byId('workspace-preview').addEventListener('click', async () => {
+      if (state.workspaceBusy) return;
+      const generation=state.generation;
+      state.workspaceBusy=true; state.surveyPreview=null; syncControls();
+      try {
+        const preview=await backendRequest('/workspace/surveys/preview');
+        if (generation!==state.generation) return;
+        state.surveyPreview=preview;
+        byId('workspace-title').value=preview.title;
+        byId('workspace-confirm').checked=false;
+        byId('workspace-preview-details').textContent=preview.date+' ? '+preview.timezone+' ? '+preview.participant.title+' (#'+preview.participant.id+')';
+      } catch(error) {if(generation===state.generation) paint(byId('workspace-message'),errorMessage(error));}
+      finally {if(generation===state.generation){state.workspaceBusy=false;syncControls();}}
+    });
     byId('workspace-create-form').addEventListener('submit', event => {
       event.preventDefault();
-      if (!byId('workspace-create-form').reportValidity()) return;
-      const title = byId('workspace-title').value.trim();
+      if (!byId('workspace-create-form').reportValidity() || !state.surveyPreview) return;
+      const preview_token=state.surveyPreview.preview_token;
+      const confirm=byId('workspace-confirm').checked;
       workspaceAction(async () => {
-        await backendRequest('/workspace/surveys', {method:'POST',body:{confirm:byId('workspace-confirm').checked,title}});
+        await backendRequest('/workspace/surveys', {method:'POST',body:{confirm,preview_token}});
         byId('workspace-create-form').reset();
+        byId('workspace-preview-details').textContent='';
       });
     });
     byId('open-omeka-login').addEventListener('click', () => {
