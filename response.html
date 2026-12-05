@@ -3,7 +3,7 @@
 <html lang="fr" dir="ltr">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; img-src 'self' data:; connect-src 'self' https://artificialinquiries7b.alwaysdata.net http://127.0.0.1:8085 http://localhost:8085; script-src 'sha256-DGxXCMDxLzV2YcL6VHpYUBP7VwCX6vszN0xzAowusOs='; style-src 'sha256-R5EQQV6LdhSJ8EH6NzB2DD2P6pHz0e/Z6zOd+RqWNTo='">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; img-src 'self' data:; connect-src 'self' https://artificialinquiries7b.alwaysdata.net http://127.0.0.1:8085 http://localhost:8085; script-src 'sha256-iFJFzA1H97JVkzQSVYcicLNpXhSqBJMbbJJl6UxzVBQ='; style-src 'sha256-MIMAK/xIvQj/6JiLOjT5hhoqdYkOv574ZswY2zF+0ts='">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="Gestion des réponses Artificial Inquiries avec l’API Omeka S commune." data-i18n-content="app.description">
@@ -847,6 +847,16 @@ body[data-auth=guest] #professor-panel { margin:0; }
   .rsp-button { white-space:normal; }
 }
 @media (prefers-reduced-motion:reduce) { .rsp-button[aria-busy=true]::before { animation:none; } }
+.rsp-model-suggestions { max-height:14rem; overflow:auto; border:1px solid #cbd5e1; padding:.25rem; }
+.rsp-model-suggestions[hidden] { display:none; }
+.rsp-model-suggestions button { display:block; width:100%; text-align:start; background:#fff; color:#153451; padding:.6rem; border:0; cursor:pointer; }
+.rsp-model-suggestions button:focus,.rsp-model-suggestions button:hover { background:#e9f1f8; outline:2px solid #355f88; outline-offset:-2px; }
+#processing-dialog { position:fixed; max-width:min(26rem,90vw); z-index:10000; box-shadow:0 6px 24px #102f4926; }
+#processing-dialog h2 { font-size:1rem; margin:.25rem 0; }
+#processing-dialog p { margin:.25rem 0; }
+#model-create-dialog { max-width:min(38rem,94vw); max-height:90vh; overflow:auto; }
+#model-create-form { display:grid; gap:.6rem; }
+[data-dictate] { margin-block:.3rem; }
 </style>
 </head>
 <body class="rsp-app">
@@ -979,6 +989,8 @@ body[data-auth=guest] #professor-panel { margin:0; }
       <p id="workspace-help" data-i18n="workspace.help">Connectez vos clés Omeka personnelles pour retrouver votre Participant et vos enquêtes.</p>
       <p id="workspace-message" role="status" aria-live="polite"></p>
       <p id="workspace-profile" dir="auto"></p>
+      <button id="exercise-list-load" class="rsp-button" type="button" data-i18n="new.exercises">Afficher les exercices dans l’ordre</button>
+      <ol id="exercise-list"></ol>
       <div class="rsp-auth-actions">
         <button id="workspace-refresh" class="rsp-button" type="button" data-i18n="crud.refresh">Actualiser</button>
         <button id="workspace-create-participant" class="rsp-button" type="button" hidden="" data-i18n="workspace.createParticipant">Créer mon Participant</button>
@@ -1007,6 +1019,8 @@ body[data-auth=guest] #professor-panel { margin:0; }
     </section>
     <section id="models-panel" class="rsp-connection" aria-labelledby="models-heading" hidden="">
       <h2 id="models-heading" class="rsp-section-title" data-i18n="models.title">Choisir les modèles</h2>
+      <p data-i18n="new.currentExercise">Exercice 7B — Choosing the Models</p>
+      <p><span data-i18n="new.participant">Participant</span> : <span id="models-participant" dir="auto"></span></p>
       <p id="models-survey" dir="auto"></p>
       <p data-i18n="models.intro">Choisissez quatre modèles ou exécutants différents. Chacun exécutera les quatre tâches ; les exemples sont facultatifs.</p>
       <p id="models-privacy" data-i18n="models.privacy">Les choix restent dans cette page, sans enregistrement ni envoi à Omeka. Pour une personne, utilisez un alias sans coordonnées personnelles.</p>
@@ -1069,10 +1083,42 @@ body[data-auth=guest] #professor-panel { margin:0; }
         <button id="models-load" class="rsp-button" type="button" data-i18n="models.load">Charger la sélection</button>
         <button id="models-prepare" class="rsp-button" type="button" data-i18n="models.prepare">Préparer l’enregistrement</button>
         <button id="models-save" class="rsp-button rsp-button--primary" type="button" data-i18n="models.save" disabled="">Enregistrer les quatre choix</button>
+        <button id="models-delete" class="rsp-button" type="button" data-i18n="new.deleteSelection" disabled="">Supprimer ma sélection 7B</button>
       </div>
       <p id="models-server-message" role="status" aria-live="polite"></p>
       <p id="models-message" role="status" aria-live="polite"></p>
+      <p id="speech-status" role="status" aria-live="polite"></p>
+      <p data-i18n="new.speechPrivacy">La dictée peut transmettre l’audio au service du navigateur. La saisie manuelle reste disponible.</p>
+      <nav aria-label="Documentation" data-i18n-aria-label="new.documentation">
+        <h3 data-i18n="new.documentation">Documentation et parcours</h3>
+        <ul>
+          <li><a href="https://github.com/medialab/ecologies-of-llm-practices/blob/main/static/Artificial_Inquiries_Vademecum.pdf" target="_blank" rel="noopener noreferrer" data-i18n="new.vademecum">Vademecum Artificial Inquiries</a></li>
+          <li><a href="https://github.com/MohcineBoutahiri/ArtificialInquiries_7.b#readme" target="_blank" rel="noopener noreferrer" data-i18n="new.githubDocs">Documentation GitHub du 7B</a></li>
+          <li><a href="https://omeka.org/s/docs/user-manual/" target="_blank" rel="noopener noreferrer" data-i18n="new.omekaDocs">Documentation Omeka S</a></li>
+          <li><a href="#core-four-panel" data-i18n="new.previous">Exercices précédents 6B / 6C : tâches et liens disponibles</a></li>
+          <li><a href="#export-panel" data-i18n="new.next">Exercice 8 : export autorisé</a></li>
+        </ul>
+      </nav>
     </section>
+    <dialog id="model-create-dialog" aria-labelledby="model-create-heading">
+      <h2 id="model-create-heading" data-i18n="new.createModel">Créer un modèle absent dans Omeka</h2>
+      <p data-i18n="new.createHelp">LLM uniquement. Le modèle commun exige un nom et un fournisseur. Recherche des doublons avant toute création ; aucune création sans confirmation.</p>
+      <form id="model-create-form">
+        <label for="new-model-name" data-i18n="models.name">Nom du modèle</label><input id="new-model-name" class="rsp-form__input" maxlength="150" required="" autocomplete="off">
+        <label for="new-model-provider" data-i18n="new.provider">Fournisseur</label><input id="new-model-provider" class="rsp-form__input" maxlength="200" required="" autocomplete="off">
+        <label for="new-model-version" data-i18n="new.version">Version</label><input id="new-model-version" class="rsp-form__input" maxlength="100" autocomplete="off">
+        <label for="new-model-description" data-i18n="field.description">Description</label><textarea id="new-model-description" class="rsp-form__input" maxlength="4000"></textarea>
+        <button id="new-model-preview" class="rsp-button" type="submit" data-i18n="new.previewModel">Vérifier et préparer le modèle</button>
+        <button id="new-model-create" class="rsp-button" type="button" disabled="" data-i18n="new.confirmModel">Confirmer la création dans Omeka</button>
+        <button class="rsp-button" type="button" data-close="model-create-dialog" data-i18n="new.cancel">Annuler</button>
+        <p id="new-model-message" role="status" aria-live="polite"></p>
+      </form>
+    </dialog>
+    <dialog id="processing-dialog" aria-labelledby="processing-title" aria-describedby="processing-text">
+      <h2 id="processing-title" data-i18n="new.processing">Traitement en cours</h2>
+      <p id="processing-text" role="status" aria-live="polite" data-i18n="new.processingHelp">Une requête est en cours. Aucun succès n’est annoncé avant la réponse du serveur.</p>
+      <button id="processing-close" type="button" class="rsp-button" data-i18n="new.background">Continuer en arrière-plan</button>
+    </dialog>
     <section id="export-panel" class="rsp-connection" aria-labelledby="export-heading" hidden="">
       <h2 id="export-heading" class="rsp-section-title" data-i18n="export.title">Transmettre à l’exercice 8</h2>
       <p data-i18n="export.help">Consultez le contrat de votre sélection enregistrée avant de le transmettre à un destinataire autorisé. Aucun export automatique.</p>
@@ -1626,6 +1672,41 @@ body[data-auth=guest] #professor-panel { margin:0; }
     "models.catalogNone": "Saisie libre / aucune ressource sélectionnée",
     "models.catalogReady": "Catalogue chargé. Choisissez la ressource exacte pour chaque LLM. Un modèle absent ne sera pas créé automatiquement.",
     "models.catalogAmbiguous": "Plusieurs modèles portent ce nom. Chargez le catalogue puis choisissez une ressource précise avec son ID.",
+    "new.exercises": "Afficher les exercices dans l’ordre",
+    "new.currentExercise": "Exercice 7B — Choosing the Models",
+    "new.participant": "Participant",
+    "new.documentation": "Documentation et parcours",
+    "new.vademecum": "Vademecum Artificial Inquiries",
+    "new.githubDocs": "Documentation GitHub du 7B",
+    "new.omekaDocs": "Documentation Omeka S",
+    "new.previous": "Exercices précédents 6B / 6C : tâches et liens disponibles",
+    "new.next": "Exercice 8 : export autorisé",
+    "new.processing": "Traitement en cours",
+    "new.background": "Continuer en arrière-plan",
+    "new.processingHelp": "Une requête est en cours. Aucun succès n’est annoncé avant la réponse du serveur.",
+    "new.deleteSelection": "Supprimer ma sélection 7B",
+    "new.deleteConfirm": "Supprimer uniquement la sélection 7B de l’enquête {id} ? Les tâches, évaluations et modèles seront conservés.",
+    "new.deleted": "Sélection supprimée, absence confirmée par le serveur.",
+    "new.createModel": "Créer un modèle absent dans Omeka",
+    "new.createHelp": "LLM uniquement. Le modèle commun exige un nom et un fournisseur. Recherche des doublons avant toute création ; aucune création sans confirmation.",
+    "new.provider": "Fournisseur",
+    "new.version": "Version",
+    "new.previewModel": "Vérifier et préparer le modèle",
+    "new.confirmModel": "Confirmer la création dans Omeka",
+    "new.modelConfirm": "Créer ce LLM dans Omeka avec vos clés personnelles ?",
+    "new.modelReady": "Modèle prêt à être créé après confirmation.",
+    "new.modelDisabled": "Création ou suppression non activée dans le profil technique.",
+    "new.modelExists": "Une ressource correspondante existe déjà. Rechargez le catalogue et choisissez son ID.",
+    "new.modelCreated": "Modèle créé puis relu dans Omeka ; référence sélectionnée.",
+    "new.modelUncertain": "Résultat de création incertain. Ne réessayez pas automatiquement ; vérifiez Omeka et le journal privé.",
+    "new.cancel": "Annuler",
+    "new.dictate": "Dicter",
+    "new.stop": "Arrêter la dictée",
+    "new.speechPrivacy": "La dictée peut transmettre l’audio au service du navigateur. La saisie manuelle reste disponible.",
+    "new.speechUnsupported": "Dictée indisponible dans ce navigateur. Utilisez la saisie manuelle.",
+    "new.speechDenied": "Microphone refusé ou dictée indisponible. Vous pouvez saisir le texte manuellement.",
+    "new.speechListening": "Microphone actif. Vous pouvez arrêter la dictée.",
+    "new.speechStopped": "Dictée arrêtée. La transcription reste modifiable.",
     "workspace.preview": "Afficher un aperçu avant création",
     "models.needKeys": "Connectez vos clés Omeka personnelles pour continuer.",
     "models.needSurvey": "Choisissez une enquête dans Mes enquêtes.",
@@ -2009,6 +2090,41 @@ body[data-auth=guest] #professor-panel { margin:0; }
     "models.catalogNone": "Free text / no resource selected",
     "models.catalogReady": "Catalogue loaded. Select the exact resource for each LLM. Missing models will not be created automatically.",
     "models.catalogAmbiguous": "Several models have this name. Load the catalogue and select an exact resource by ID.",
+    "new.exercises": "Show exercises in numerical order",
+    "new.currentExercise": "Exercise 7B — Choosing the Models",
+    "new.participant": "Participant",
+    "new.documentation": "Documentation and workflow",
+    "new.vademecum": "Artificial Inquiries Vademecum",
+    "new.githubDocs": "7B GitHub documentation",
+    "new.omekaDocs": "Omeka S documentation",
+    "new.previous": "Previous exercises 6B / 6C: tasks and available links",
+    "new.next": "Exercise 8: authorised export",
+    "new.processing": "Processing",
+    "new.background": "Continue in background",
+    "new.processingHelp": "A request is in progress. Success is shown only after the server responds.",
+    "new.deleteSelection": "Delete my 7B selection",
+    "new.deleteConfirm": "Delete only the 7B selection for survey {id}? Tasks, evaluations and models will be preserved.",
+    "new.deleted": "Selection deleted; absence confirmed by the server.",
+    "new.createModel": "Create a missing Omeka model",
+    "new.createHelp": "LLMs only. The common template requires a name and a provider. Duplicates are checked before creation; confirmation is required.",
+    "new.provider": "Provider",
+    "new.version": "Version",
+    "new.previewModel": "Check and prepare the model",
+    "new.confirmModel": "Confirm creation in Omeka",
+    "new.modelConfirm": "Create this LLM in Omeka using your personal keys?",
+    "new.modelReady": "Model ready for creation after confirmation.",
+    "new.modelDisabled": "Creation or deletion is not enabled in the technical profile.",
+    "new.modelExists": "A matching resource already exists. Reload the catalogue and select its ID.",
+    "new.modelCreated": "Model created and reread from Omeka; reference selected.",
+    "new.modelUncertain": "Creation result uncertain. Do not retry automatically; check Omeka and the private journal.",
+    "new.cancel": "Cancel",
+    "new.dictate": "Dictate",
+    "new.stop": "Stop dictation",
+    "new.speechPrivacy": "Dictation may send audio to the browser provider's service. Manual typing remains available.",
+    "new.speechUnsupported": "Dictation is unavailable in this browser. Use manual typing.",
+    "new.speechDenied": "Microphone denied or dictation unavailable. You can type manually.",
+    "new.speechListening": "Microphone active. You can stop dictation.",
+    "new.speechStopped": "Dictation stopped. The transcript remains editable.",
     "workspace.preview": "Preview before creation",
     "models.needKeys": "Connect your personal Omeka keys to continue.",
     "models.needSurvey": "Choose a survey in My surveys.",
@@ -2392,6 +2508,41 @@ body[data-auth=guest] #professor-panel { margin:0; }
     "models.catalogNone": "إدخال حر / لم يتم اختيار مورد",
     "models.catalogReady": "تم تحميل القائمة. اختر المورد المحدد لكل نموذج. لن يتم إنشاء النماذج المفقودة تلقائياً.",
     "models.catalogAmbiguous": "توجد نماذج متعددة بهذا الاسم. حمّل القائمة واختر المورد حسب المعرّف.",
+    "new.exercises": "عرض التمارين بالترتيب الرقمي",
+    "new.currentExercise": "التمرين 7B — اختيار النماذج",
+    "new.participant": "المشارك",
+    "new.documentation": "التوثيق والمسار",
+    "new.vademecum": "دليل Artificial Inquiries",
+    "new.githubDocs": "توثيق 7B على GitHub",
+    "new.omekaDocs": "توثيق أوميكا",
+    "new.previous": "التمارين السابقة 6B و6C: المهام والروابط المتاحة",
+    "new.next": "التمرين 8: التصدير المصرح به",
+    "new.processing": "جارٍ المعالجة",
+    "new.background": "المتابعة في الخلفية",
+    "new.processingHelp": "يوجد طلب قيد التنفيذ. لا يظهر النجاح قبل رد الخادم.",
+    "new.deleteSelection": "حذف اختياراتي للتمرين 7B",
+    "new.deleteConfirm": "حذف اختيارات 7B للاستبيان {id} فقط؟ سيتم الاحتفاظ بالمهام والتقييمات والنماذج.",
+    "new.deleted": "تم حذف الاختيارات وتأكيد غيابها من الخادم.",
+    "new.createModel": "إنشاء نموذج غير موجود في أوميكا",
+    "new.createHelp": "للنماذج اللغوية فقط. القالب المشترك يتطلب اسماً ومورداً. يتم التحقق من التكرار والتأكيد قبل الإنشاء.",
+    "new.provider": "المورّد",
+    "new.version": "الإصدار",
+    "new.previewModel": "التحقق من النموذج وتجهيزه",
+    "new.confirmModel": "تأكيد الإنشاء في أوميكا",
+    "new.modelConfirm": "إنشاء هذا النموذج بمفاتيحك الشخصية في أوميكا؟",
+    "new.modelReady": "النموذج جاهز للإنشاء بعد التأكيد.",
+    "new.modelDisabled": "الإنشاء أو الحذف غير مفعل في الإعدادات التقنية.",
+    "new.modelExists": "يوجد مورد مطابق. حدّث القائمة واختر معرّفه.",
+    "new.modelCreated": "تم إنشاء النموذج وإعادة قراءته واختيار مرجعه.",
+    "new.modelUncertain": "نتيجة الإنشاء غير مؤكدة. لا تعد المحاولة تلقائياً؛ تحقق من أوميكا والسجل الخاص.",
+    "new.cancel": "إلغاء",
+    "new.dictate": "إملاء",
+    "new.stop": "إيقاف الإملاء",
+    "new.speechPrivacy": "قد يرسل الإملاء الصوت إلى خدمة المتصفح. تبقى الكتابة اليدوية متاحة.",
+    "new.speechUnsupported": "الإملاء غير متاح في هذا المتصفح. استخدم الكتابة اليدوية.",
+    "new.speechDenied": "تم رفض الميكروفون أو الإملاء غير متاح. يمكنك الكتابة يدوياً.",
+    "new.speechListening": "الميكروفون نشط. يمكنك إيقاف الإملاء.",
+    "new.speechStopped": "توقف الإملاء ويمكنك تعديل النص.",
     "workspace.preview": "معاينة قبل الإنشاء",
     "models.needKeys": "اتصل بمفاتيح Omeka الشخصية.",
     "models.needSurvey": "اختر استقصاءً أولاً.",
@@ -2697,6 +2848,7 @@ body[data-auth=guest] #professor-panel { margin:0; }
     return v.valid ? '' : msg('validation.invalid');
   }
   function applyLanguage() {
+    stopDictation();
     document.documentElement.lang = language;
     document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
     document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = tr(el.dataset.i18n); });
@@ -2893,6 +3045,7 @@ body[data-auth=guest] #professor-panel { margin:0; }
     byId('workspace-panel').hidden = !state.professor;
     const workspaceEnabled = state.verified && ['google','github','cas'].includes(state.provider);
     for (const el of byId('workspace-panel').querySelectorAll('button, input, select')) el.disabled = !workspaceEnabled || state.workspaceBusy;
+    byId('exercise-list-load').disabled=!workspaceEnabled || state.workspaceBusy || state.exercisesBusy || !state.workspace?.selected;
     byId('workspace-create-form').querySelector('[type=submit]').disabled = !workspaceEnabled || state.workspaceBusy || !state.surveyPreview;
     const busy = state.busy || state.connecting || state.loading || state.dialogLoading;
     byId('test-connection').disabled = busy || state.verified;
@@ -2933,10 +3086,16 @@ body[data-auth=guest] #professor-panel { margin:0; }
       ['models-prepare',state.modelsServerBusy],['export-load',state.exportBusy]]) byId(id).setAttribute('aria-busy',String(pending));
     syncExport();
     syncNavigation();
+    const modelContextReady=Boolean(modelContext()),preview=state.modelCreationPreview;
+    byId('new-model-preview').disabled=!modelContextReady || state.modelsServerBusy;
+    byId('new-model-create').disabled=!modelContextReady || state.modelsServerBusy || preview?.writable!==true || preview?.state!=='model_prepared';
+    for (const id of ['new-model-name','new-model-provider','new-model-version','new-model-description']) byId(id).disabled=state.modelsServerBusy;
+    syncDictationControls();
   }
 
   // 4. API keys — invalidate pending work and erase all session data on logout.
   function clearKeys() {
+    stopDictation();
     state.verified = false;
     state.useSavedKeys = false;
     byId('key-identity').readOnly = false;
@@ -3032,6 +3191,7 @@ body[data-auth=guest] #professor-panel { margin:0; }
     const controller = new AbortController();
     state.controllers.add(controller);
     const timer = setTimeout(() => controller.abort(), 120000);
+    const processing=beginProcessing();
     try {
       let response;
       try {
@@ -3067,7 +3227,71 @@ body[data-auth=guest] #professor-panel { margin:0; }
     } finally {
       clearTimeout(timer);
       state.controllers.delete(controller);
+      endProcessing(processing);
     }
+  }
+
+  const processingRequests=new Set();
+  let processingTimer=null,processingDismissed=false;
+  function beginProcessing() {
+    if(!processingRequests.size) processingDismissed=false;
+    const token={};processingRequests.add(token);
+    if(!processingTimer) processingTimer=setTimeout(()=>{
+      const dialog=byId('processing-dialog');
+      if(processingRequests.size && !processingDismissed && !dialog.open)dialog.showModal();
+    },400);
+    return token;
+  }
+  function endProcessing(token) {
+    processingRequests.delete(token);
+    if (!processingRequests.size) {
+      clearTimeout(processingTimer);processingTimer=null;
+      if(byId('processing-dialog').open) byId('processing-dialog').close();
+    }
+  }
+
+  let speechSession=null;
+  const dictationFields=['model-name-1','model-name-2','model-name-3','model-name-4',
+    'new-model-name','new-model-provider','new-model-version','new-model-description','response-title','response-content'];
+  function stopDictation() {
+    const old=speechSession;speechSession=null;
+    if(old) {try {old.recognition.abort();} catch {} }
+    syncDictationControls();
+  }
+  function syncDictationControls() {
+    const supported=Boolean(window.SpeechRecognition || window.webkitSpeechRecognition);
+    for (const button of document.querySelectorAll('[data-dictate]')) {
+      const field=byId(button.dataset.dictate);
+      button.disabled=!supported || !field || field.disabled || field.readOnly;
+      button.setAttribute('aria-pressed',String(speechSession?.field===field));
+      paint(button,msg(speechSession?.field===field?'new.stop':'new.dictate'));
+      if (!supported) paint(button,msg('new.speechUnsupported'),'title');
+    }
+  }
+  function toggleDictation(id) {
+    const field=byId(id), Constructor=window.SpeechRecognition || window.webkitSpeechRecognition;
+    if(!dictationFields.includes(id) || !field || field.disabled || field.readOnly || !Constructor) return;
+    if(speechSession?.field===field) {
+      try {speechSession.recognition.stop();} catch {stopDictation();}
+      return;
+    }
+    stopDictation();
+    if(!confirm(tr('new.speechPrivacy'))) return;
+    const recognition=new Constructor(), generation=state.generation;
+    recognition.lang={fr:'fr-FR',en:'en-US',ar:'ar'}[language];
+    recognition.continuous=false;recognition.interimResults=false;
+    const entry={recognition,field,generation};speechSession=entry;
+    recognition.onresult=event=>{
+      if(speechSession!==entry || generation!==state.generation || field.disabled || field.readOnly) return;
+      let text='';
+      for(let i=event.resultIndex;i<event.results.length;i++) if(event.results[i].isFinal) text+=event.results[i][0].transcript+' ';
+      const next=(field.value+' '+text).trim();field.value=field.maxLength>0?next.slice(0,field.maxLength):next;
+      field.dispatchEvent(new Event('input',{bubbles:true}));
+    };
+    recognition.onerror=()=>{if(speechSession===entry){stopDictation();paint(byId('speech-status'),msg('new.speechDenied'));}};
+    recognition.onend=()=>{if(speechSession===entry){speechSession=null;syncDictationControls();paint(byId('speech-status'),msg('new.speechStopped'));}};
+    try {recognition.start();paint(byId('speech-status'),msg('new.speechListening'));syncDictationControls();}
+    catch {stopDictation();paint(byId('speech-status'),msg('new.speechDenied'));}
   }
 
   let registrationPending = false;
@@ -3779,6 +4003,8 @@ body[data-auth=guest] #professor-panel { margin:0; }
     byId('export-load').disabled=!stamp || state.exportBusy || state.modelsServerBusy;
     byId('export-download').disabled=!stamp || !state.exportData || state.exportBusy || stamp!==state.exportStamp;
     const survey=state.workspace?.selected;
+    const participant=state.professor && state.workspace?.participant;
+    byId('models-participant').textContent=participant ? [participant.title,'ID '+participant.id].filter(Boolean).join(' — ') : '';
     paint(byId('export-survey'),survey && state.professor ? msg('workspace.selected',{title:survey.title,id:survey.id}) : '');
     if (!stamp) paint(byId('export-message'),msg('export.unavailable'));
   }
@@ -3858,6 +4084,11 @@ body[data-auth=guest] #professor-panel { margin:0; }
   }
   // Frontend-only proposal, not an Omeka/RDF persistence contract.
   function clearModelChoices() {
+    state.catalogLoaded=false;state.catalogPromise=null;state.modelCreationPreview=null;
+    stopDictation();
+    if(byId('model-create-dialog').open) byId('model-create-dialog').close();
+    byId('model-create-form').reset();
+    for (const list of document.querySelectorAll('.rsp-model-suggestions')) {list.replaceChildren();list.hidden=true;}
     state.modelCatalog=[];
     for (let i=1;i<=4;i++) {
       const select=byId('model-resource-'+i);
@@ -3900,9 +4131,16 @@ body[data-auth=guest] #professor-panel { margin:0; }
     const intent=state.modelSelection?'update':'create';
     byId('models-save').disabled=!context || state.modelsServerBusy || !state.modelPreparation?.writable
       || !state.modelsDraft?.validated_locally || state.modelPermissions?.[intent]!==true;
+    byId('models-delete').disabled=!context || state.modelsServerBusy || !state.modelSelection || state.modelPermissions?.delete!==true;
     paint(byId('models-save'),msg(state.modelSelection?'models.update':'models.save'));
     byId('models-panel').hidden=!state.professor;
     for (const el of byId('models-form').querySelectorAll('input,select,button')) el.disabled=!context;
+    for(let i=1;i<=4;i++) {
+      const human=byId('model-kind-'+i).value==='human';
+      if(byId('model-create-'+i)) byId('model-create-'+i).disabled=!context || state.modelsServerBusy || human;
+      if(byId('model-resource-'+i)) byId('model-resource-'+i).disabled=!context || human;
+      if(human && byId('model-suggestions-'+i)) {byId('model-suggestions-'+i).hidden=true;byId('model-name-'+i).setAttribute('aria-expanded','false');}
+    }
     for (let i=1;i<=4;i++) paint(byId('model-slot-'+i),msg('models.slot',{number:i}));
     const survey=state.workspace?.selected;
     if (state.professor && survey) paint(byId('models-survey'),msg('workspace.selected',{title:survey.title,id:survey.id}));
@@ -3971,6 +4209,10 @@ body[data-auth=guest] #professor-panel { margin:0; }
       core_four_changed:'models.conflict',selection_tasks_mismatch:'models.conflict',selection_write_uncertain:'models.uncertain',
       selection_forbidden:'models.forbidden',permission_unverified:'models.forbidden',
       omeka_forbidden:'error.omekaPermissions',session_required:'error.expiredReconnect',omeka_required:'api.enterKeys'};
+    Object.assign(mapping,{model_creation_disabled:'new.modelDisabled',selection_delete_disabled:'new.modelDisabled',
+      model_exists:'new.modelExists',model_write_uncertain:'new.modelUncertain',
+      model_creation_unavailable:'new.modelDisabled',
+      model_template_incompatible:'models.schema',invalid_model_draft:'models.required'});
     return msg(mapping[code] || 'models.invalid');
   }
   function applySavedSelection(data) {
@@ -3997,6 +4239,7 @@ body[data-auth=guest] #professor-panel { margin:0; }
   }
   async function selectionRequest(action) {
     if (!modelContext() || state.modelsServerBusy) return;
+    stopDictation();
     const generation=state.modelsGeneration, session=state.generation, edit=state.modelsEditVersion;
     const survey=state.workspace.selected.id;
     const current=()=>session===state.generation && generation===state.modelsGeneration
@@ -4007,6 +4250,7 @@ body[data-auth=guest] #professor-panel { margin:0; }
       if (current()) {
         state.modelPreparation=null;
         paint(byId('models-server-message'),error.code ? selectionMessage(error.code) : errorMessage(error));
+        if(byId('model-create-dialog').open) paint(byId('new-model-message'),error.code ? selectionMessage(error.code) : errorMessage(error));
       }
     } finally {if (generation===state.modelsGeneration && session===state.generation) {state.modelsServerBusy=false;syncControls();}}
   }
@@ -4016,16 +4260,14 @@ body[data-auth=guest] #professor-panel { margin:0; }
       if (current()) applySavedSelection(data);
     });
   }
-  async function loadModelCatalog() {
-    return selectionRequest(async current=>{
-      const data=await backendRequest('/workspace/models');
-      if (!current()) return;
+  function acceptModelCatalog(data) {
       if (data.survey?.id!==state.workspace.selected.id || !Array.isArray(data.models)
           || data.models.some(m=>!Number.isSafeInteger(m.id) || m.id<=0 || typeof m.name!=='string'
             || m.uri!=='https://humanum-p8.fr/omk_artificialinquiries/api/items/'+m.id || !Array.isArray(m.versions)
             || m.versions.some(v=>typeof v.value!=='string'))
           || new Set(data.models.map(m=>m.id)).size!==data.models.length) throw appError(msg('models.invalid'));
       state.modelCatalog=data.models;
+      state.catalogLoaded=true;
       for (let i=1;i<=4;i++) {
         const select=byId('model-resource-'+i), chosen=state.modelsDraft?.choices[i-1]?.omeka_ref?.id;
         select.replaceChildren(new Option(tr('models.catalogNone'),''));
@@ -4036,8 +4278,110 @@ body[data-auth=guest] #professor-panel { margin:0; }
         }
         if (chosen) select.value=String(chosen);
       }
+  }
+  async function loadModelCatalog() {
+    return selectionRequest(async current=>{
+      const data=await backendRequest('/workspace/models');
+      if (!current()) return;
+      acceptModelCatalog(data);
       paint(byId('models-server-message'),msg('models.catalogReady'));
     });
+  }
+  function modelLabel(model) {return model.name+' — '+model.versions.map(v=>v.value).join(', ')+' — ID '+model.id;}
+  function chooseCatalogModel(slot,model) {
+    byId('model-name-'+slot).value=model.name;
+    if(byId('model-kind-'+slot).value==='human') byId('model-kind-'+slot).value='generalist';
+    byId('model-resource-'+slot).value=String(model.id);
+    byId('model-suggestions-'+slot).hidden=true;
+    byId('model-name-'+slot).setAttribute('aria-expanded','false');
+    byId('model-resource-'+slot).dispatchEvent(new Event('change',{bubbles:true}));
+  }
+  async function suggestModels(slot) {
+    if(!modelContext() || byId('model-kind-'+slot).value==='human') return;
+    const generation=state.generation, modelsGeneration=state.modelsGeneration,survey=state.workspace.selected.id;
+    const current=()=>generation===state.generation && modelsGeneration===state.modelsGeneration && survey===state.workspace?.selected?.id && modelContext();
+    try {
+      if(!state.catalogLoaded) {
+        if(!state.catalogPromise) state.catalogPromise=backendRequest('/workspace/models');
+        const data=await state.catalogPromise;
+        if(!current())return;
+        acceptModelCatalog(data);state.catalogPromise=null;
+      }
+      if(!current())return;
+      const input=byId('model-name-'+slot), query=input.value.normalize('NFKC').trim().toLowerCase();
+      const list=byId('model-suggestions-'+slot);list.replaceChildren();
+      if(!query || byId('model-kind-'+slot).value==='human'){list.hidden=true;input.setAttribute('aria-expanded','false');return;}
+      for(const model of state.modelCatalog.filter(m=>m.name.normalize('NFKC').toLowerCase().includes(query)).slice(0,20)) {
+        const button=document.createElement('button');button.type='button';button.setAttribute('role','option');button.textContent=modelLabel(model);
+        button.addEventListener('click',()=>{chooseCatalogModel(slot,model);input.focus();});list.append(button);
+      }
+      list.hidden=!list.children.length;input.setAttribute('aria-expanded',String(!list.hidden));
+    } catch(error) {if(current()){state.catalogPromise=null;paint(byId('models-server-message'),errorMessage(error));}}
+  }
+  function newModelDraft() {
+    return {kind:'llm',name:byId('new-model-name').value.trim(),provider:byId('new-model-provider').value.trim(),
+      version:byId('new-model-version').value.trim(),description:byId('new-model-description').value.trim()};
+  }
+  async function prepareNewModel(event) {
+    event.preventDefault();
+    if(!byId('model-create-form').reportValidity())return;
+    const draft=newModelDraft();state.modelCreationPreview=null;byId('new-model-create').disabled=true;
+    await selectionRequest(async current=>{
+      const data=await backendRequest('/workspace/models/prepare',{method:'POST',body:{draft}});
+      if(!current())return;
+      if(data.survey?.id!==state.workspace.selected.id || !data.draft
+          || Object.keys(draft).some(k=>data.draft[k]!==draft[k]))throw appError(msg('models.invalid'));
+      if(JSON.stringify(newModelDraft())!==JSON.stringify(draft))return;
+      state.modelCreationPreview={...data,draft};
+      byId('new-model-create').disabled=data.writable!==true || data.state!=='model_prepared';
+      paint(byId('new-model-message'),msg(data.state==='model_exists'?'new.modelExists':data.writable?'new.modelReady':'new.modelDisabled'));
+    });
+  }
+  async function createNewModel() {
+    const preview=state.modelCreationPreview;
+    if(state.modelsServerBusy || !preview?.writable || preview.state!=='model_prepared'
+      || JSON.stringify(newModelDraft())!==JSON.stringify(preview.draft) || !confirm(tr('new.modelConfirm')))return;
+    byId('new-model-create').disabled=true;
+    state.modelCreationPreview=null; // No blind replay after a lost response.
+    const slot=state.modelCreationSlot;
+    await selectionRequest(async current=>{
+      const data=await backendRequest('/workspace/models',{method:'POST',body:{draft:preview.draft,confirm:true}});
+      if(!current())return;
+      if(data.state!=='model_created' || data.survey?.id!==state.workspace.selected.id || !data.model)throw appError(msg('new.modelUncertain'));
+      acceptModelCatalog({survey:data.survey,models:[...(state.modelCatalog || []).filter(m=>m.id!==data.model.id),data.model]});
+      state.modelsEditVersion+=1;state.modelPreparation=null;
+      chooseCatalogModel(slot,data.model);
+      byId('model-create-dialog').close();paint(byId('models-server-message'),msg('new.modelCreated'));
+    });
+  }
+  async function deleteModelSelection() {
+    if(byId('models-delete').disabled || !confirm(formatMessage(msg('new.deleteConfirm',{id:state.workspace.selected.id}))))return;
+    const expected_revision=state.modelSelection.revision;
+    state.modelPermissions.delete=false; // Reload/reconcile after any uncertain result.
+    await selectionRequest(async current=>{
+      const data=await backendRequest('/workspace/model-selection',{method:'DELETE',body:{confirm:true,expected_revision}});
+      if(!current())return;
+      if(data.state!=='deleted' || data.survey?.id!==state.workspace.selected.id || data.deleted_id!==state.modelSelection.id)throw appError(msg('models.uncertain'));
+      clearModelChoices();syncControls();paint(byId('models-server-message'),msg('new.deleted'));
+    });
+  }
+  async function loadExercises() {
+    if(!state.verified || state.exercisesBusy || !state.workspace?.selected)return;
+    const generation=state.generation,survey=state.workspace?.selected?.id;
+    state.exercisesBusy=true;byId('exercise-list-load').disabled=true;
+    try {
+      const data=await backendRequest('/workspace/exercises');
+      if(generation!==state.generation || survey!==state.workspace?.selected?.id)return;
+      if(data.survey?.id!==survey || !Array.isArray(data.exercises))throw appError(msg('models.invalid'));
+      const list=byId('exercise-list');list.replaceChildren();
+      const order=row=>{const m=String(row.code).match(/^(\d+)\s*[.\s-]*([a-z]*)$/i);return m?[Number(m[1]),m[2].toLowerCase()]:[Infinity,String(row.code)];};
+      data.exercises.sort((a,b)=>order(a)[0]-order(b)[0] || order(a)[1].localeCompare(order(b)[1]) || a.id-b.id);
+      for(const row of data.exercises) {
+        if(!Number.isSafeInteger(row.id) || row.uri!=='https://humanum-p8.fr/omk_artificialinquiries/api/items/'+row.id || typeof row.title!=='string')throw appError(msg('models.invalid'));
+        const li=document.createElement('li'),a=document.createElement('a');a.textContent=row.title;a.href=row.uri;a.target='_blank';a.rel='noopener noreferrer';li.append(a);list.append(li);
+      }
+    } catch(error){if(generation===state.generation && survey===state.workspace?.selected?.id)paint(byId('workspace-message'),errorMessage(error));}
+    finally {if(generation===state.generation && survey===state.workspace?.selected?.id){state.exercisesBusy=false;syncControls();}}
   }
   async function prepareModelSelection() {
     if (!checkModelChoices()) return;
@@ -4107,6 +4451,8 @@ body[data-auth=guest] #professor-panel { margin:0; }
     }
   }
   function clearInputs() {
+    state.exercisesBusy=false;
+    byId('exercise-list').replaceChildren();
     clearModelChoices();
     state.coreGeneration += 1; state.coreBusy = false; state.coreData = null; state.coreError = null; state.surveyPreview=null;
     byId('workspace-title').value=''; byId('workspace-preview-details').textContent=''; byId('workspace-confirm').checked=false;
@@ -4242,11 +4588,37 @@ body[data-auth=guest] #professor-panel { margin:0; }
       const select=document.createElement('select');select.id='model-resource-'+i;select.className='rsp-form__select';
       const empty=new Option(tr('models.catalogNone'),'');empty.dataset.i18n='models.catalogNone';select.add(empty);
       byId('model-name-'+i).before(label,select);
+      const input=byId('model-name-'+i), suggestions=document.createElement('div');
+      input.removeAttribute('list');input.setAttribute('role','combobox');input.setAttribute('aria-autocomplete','list');
+      suggestions.id='model-suggestions-'+i;suggestions.className='rsp-model-suggestions';suggestions.hidden=true;
+      suggestions.setAttribute('role','listbox');input.setAttribute('aria-controls',suggestions.id);input.setAttribute('aria-expanded','false');
+      suggestions.setAttribute('aria-label',tr('models.catalogSelect'));suggestions.dataset.i18nAriaLabel='models.catalogSelect';
+      input.after(suggestions);
+      const create=document.createElement('button');create.type='button';create.className='rsp-button';create.dataset.i18n='new.createModel';create.textContent=tr('new.createModel');
+      create.id='model-create-'+i;suggestions.after(create);
+      create.addEventListener('click',()=>{
+        if(!modelContext() || state.modelsServerBusy || byId('model-kind-'+i).value==='human')return;
+        state.modelCreationSlot=i;state.modelCreationPreview=null;byId('model-create-form').reset();
+        byId('new-model-name').value=input.value;byId('new-model-create').disabled=true;
+        paint(byId('new-model-message'),'');byId('model-create-dialog').showModal();syncDictationControls();
+      });
+      let suggestionTimer;
+      input.addEventListener('input',()=>{clearTimeout(suggestionTimer);suggestionTimer=setTimeout(()=>suggestModels(i),250);});
+      input.addEventListener('keydown',event=>{
+        if(event.key==='ArrowDown' && !suggestions.hidden) {event.preventDefault();suggestions.querySelector('button')?.focus();}
+        if(event.key==='Escape'){suggestions.hidden=true;input.setAttribute('aria-expanded','false');}
+      });
+      suggestions.addEventListener('keydown',event=>{
+        const buttons=[...suggestions.querySelectorAll('button')],index=buttons.indexOf(document.activeElement);
+        if(event.key==='ArrowDown' || event.key==='ArrowUp') {event.preventDefault();buttons[(index+(event.key==='ArrowDown'?1:-1)+buttons.length)%buttons.length]?.focus();}
+        if(event.key==='Escape') {event.preventDefault();suggestions.hidden=true;input.setAttribute('aria-expanded','false');input.focus();}
+      });
       select.addEventListener('change',()=>{
         const model=(state.modelCatalog || []).find(m=>String(m.id)===select.value);
         const previous=state.modelsDraft?.choices[i-1];
         if (previous) {delete previous.omeka_ref;delete previous.executor_version;}
         if (model) {
+          if(previous) previous.executor_kind='llm';
           byId('model-name-'+i).value=model.name;
           if (byId('model-kind-'+i).value==='human') byId('model-kind-'+i).value='generalist';
         }
@@ -4255,6 +4627,21 @@ body[data-auth=guest] #professor-panel { margin:0; }
       byId('model-kind-'+i).addEventListener('change',()=>{if(byId('model-kind-'+i).value==='human')select.value='';});
     }
     byId('models-catalog-load').addEventListener('click',loadModelCatalog);
+    byId('models-delete').addEventListener('click',deleteModelSelection);
+    byId('model-create-form').addEventListener('submit',prepareNewModel);
+    byId('model-create-form').addEventListener('input',()=>{state.modelCreationPreview=null;byId('new-model-create').disabled=true;});
+    byId('new-model-create').addEventListener('click',createNewModel);
+    byId('model-create-dialog').addEventListener('close',()=>{stopDictation();state.modelCreationPreview=null;});
+    byId('exercise-list-load').addEventListener('click',loadExercises);
+    byId('processing-close').addEventListener('click',()=>{processingDismissed=true;byId('processing-dialog').close();});
+    byId('processing-dialog').addEventListener('cancel',()=>{processingDismissed=true;});
+    byId('editor-dialog').addEventListener('close',stopDictation);
+    for (const id of dictationFields) {
+      const field=byId(id);if(!field)continue;
+      const button=document.createElement('button');button.type='button';button.className='rsp-button';button.dataset.dictate=id;
+      button.setAttribute('aria-controls',id);button.textContent=tr('new.dictate');button.addEventListener('click',()=>toggleDictation(id));field.after(button);
+    }
+    syncDictationControls();
     byId('models-load').addEventListener('click',()=>{
       if (!state.modelsEditVersion || confirm(tr('models.replace'))) loadModelSelection();
     });
