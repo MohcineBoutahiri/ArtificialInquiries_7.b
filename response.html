@@ -3,7 +3,7 @@
 <html lang="fr" dir="ltr">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; img-src 'self' data:; connect-src 'self' https://artificialinquiries7b.alwaysdata.net http://127.0.0.1:8085 http://localhost:8085; script-src 'sha256-su6YjWwgs+jSt8q0NReIEqcGwQQyqW9n8eevpoFq4yk='; style-src 'sha256-R5EQQV6LdhSJ8EH6NzB2DD2P6pHz0e/Z6zOd+RqWNTo='">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; img-src 'self' data:; connect-src 'self' https://artificialinquiries7b.alwaysdata.net http://127.0.0.1:8085 http://localhost:8085; script-src 'sha256-DGxXCMDxLzV2YcL6VHpYUBP7VwCX6vszN0xzAowusOs='; style-src 'sha256-R5EQQV6LdhSJ8EH6NzB2DD2P6pHz0e/Z6zOd+RqWNTo='">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="Gestion des réponses Artificial Inquiries avec l’API Omeka S commune." data-i18n-content="app.description">
@@ -1065,6 +1065,7 @@ body[data-auth=guest] #professor-panel { margin:0; }
         <button id="models-check" class="rsp-button rsp-button--primary" type="submit" data-i18n="models.check">Vérifier mes quatre choix</button>
       </form>
       <div class="rsp-auth-actions">
+        <button id="models-catalog-load" class="rsp-button" type="button" data-i18n="models.catalogLoad">Charger les modèles Omeka</button>
         <button id="models-load" class="rsp-button" type="button" data-i18n="models.load">Charger la sélection</button>
         <button id="models-prepare" class="rsp-button" type="button" data-i18n="models.prepare">Préparer l’enregistrement</button>
         <button id="models-save" class="rsp-button rsp-button--primary" type="button" data-i18n="models.save" disabled="">Enregistrer les quatre choix</button>
@@ -1620,6 +1621,11 @@ body[data-auth=guest] #professor-panel { margin:0; }
     "models.confirm": "Confirmez-vous l’enregistrement de ces quatre choix pour l’Enquête courante ?",
     "models.replace": "Recharger remplacera les choix non enregistrés. Continuer ?",
     "models.working": "Vérification ou enregistrement en cours…",
+    "models.catalogLoad": "Charger les modèles Omeka",
+    "models.catalogSelect": "Ressource Omeka précise (nom, version, ID)",
+    "models.catalogNone": "Saisie libre / aucune ressource sélectionnée",
+    "models.catalogReady": "Catalogue chargé. Choisissez la ressource exacte pour chaque LLM. Un modèle absent ne sera pas créé automatiquement.",
+    "models.catalogAmbiguous": "Plusieurs modèles portent ce nom. Chargez le catalogue puis choisissez une ressource précise avec son ID.",
     "workspace.preview": "Afficher un aperçu avant création",
     "models.needKeys": "Connectez vos clés Omeka personnelles pour continuer.",
     "models.needSurvey": "Choisissez une enquête dans Mes enquêtes.",
@@ -1998,6 +2004,11 @@ body[data-auth=guest] #professor-panel { margin:0; }
     "models.confirm": "Save these four choices for the current Survey?",
     "models.replace": "Reloading will replace unsaved choices. Continue?",
     "models.working": "Validation or saving in progress…",
+    "models.catalogLoad": "Load Omeka models",
+    "models.catalogSelect": "Exact Omeka resource (name, version, ID)",
+    "models.catalogNone": "Free text / no resource selected",
+    "models.catalogReady": "Catalogue loaded. Select the exact resource for each LLM. Missing models will not be created automatically.",
+    "models.catalogAmbiguous": "Several models have this name. Load the catalogue and select an exact resource by ID.",
     "workspace.preview": "Preview before creation",
     "models.needKeys": "Connect your personal Omeka keys to continue.",
     "models.needSurvey": "Choose a survey in My surveys.",
@@ -2376,6 +2387,11 @@ body[data-auth=guest] #professor-panel { margin:0; }
     "models.confirm": "هل تؤكد حفظ هذه الاختيارات الأربعة للاستبيان الحالي؟",
     "models.replace": "ستستبدل إعادة التحميل الاختيارات غير المحفوظة. هل تريد المتابعة؟",
     "models.working": "جارٍ التحقق أو الحفظ…",
+    "models.catalogLoad": "تحميل نماذج أوميكا",
+    "models.catalogSelect": "مورد أوميكا المحدد (الاسم والإصدار والمعرّف)",
+    "models.catalogNone": "إدخال حر / لم يتم اختيار مورد",
+    "models.catalogReady": "تم تحميل القائمة. اختر المورد المحدد لكل نموذج. لن يتم إنشاء النماذج المفقودة تلقائياً.",
+    "models.catalogAmbiguous": "توجد نماذج متعددة بهذا الاسم. حمّل القائمة واختر المورد حسب المعرّف.",
     "workspace.preview": "معاينة قبل الإنشاء",
     "models.needKeys": "اتصل بمفاتيح Omeka الشخصية.",
     "models.needSurvey": "اختر استقصاءً أولاً.",
@@ -3842,6 +3858,12 @@ body[data-auth=guest] #professor-panel { margin:0; }
   }
   // Frontend-only proposal, not an Omeka/RDF persistence contract.
   function clearModelChoices() {
+    state.modelCatalog=[];
+    for (let i=1;i<=4;i++) {
+      const select=byId('model-resource-'+i);
+      if (select) select.replaceChildren(new Option(tr('models.catalogNone'),''));
+      if (select) select.options[0].dataset.i18n='models.catalogNone';
+    }
     clearExport();
     state.modelsGeneration += 1; state.modelsEditVersion=0; state.modelsServerBusy=false;
     state.modelsLoadScheduled=false;state.modelSelection=null;state.modelPreparation=null;state.modelPermissions=null;
@@ -3872,6 +3894,7 @@ body[data-auth=guest] #professor-panel { margin:0; }
   }
   function syncModelChoices() {
     const context=modelContext();
+    byId('models-catalog-load').disabled=!context || state.modelsServerBusy;
     byId('models-load').disabled=!context || state.modelsServerBusy;
     byId('models-prepare').disabled=!context || state.modelsServerBusy;
     const intent=state.modelSelection?'update':'create';
@@ -3909,6 +3932,12 @@ body[data-auth=guest] #professor-panel { margin:0; }
           if (Object.hasOwn(previous,field)) choice[field]=previous[field];
         }
       }
+      const selected=(state.modelCatalog || []).find(m=>String(m.id)===byId('model-resource-'+slot).value);
+      if (kind!=='human' && selected && selected.name===name) {
+        choice.omeka_ref={id:selected.id,uri:selected.uri};
+        delete choice.executor_version; // The selected resource is authoritative.
+        if (selected.versions.length===1) choice.executor_version=selected.versions[0].value;
+      }
       return choice;
     });
   }
@@ -3937,7 +3966,7 @@ body[data-auth=guest] #professor-panel { margin:0; }
   function selectionMessage(code) {
     const mapping={schema_validation_required:'models.schema',selection_metadata_schema_required:'models.schema',
       persistence_disabled:'models.disabled',human_schema_required:'models.human',model_resolution_required:'models.unresolved',
-      ambiguous_model:'models.unresolved',model_reference_mismatch:'models.unresolved',duplicate_model_reference:'models.unresolved',
+      ambiguous_model:'models.catalogAmbiguous',model_reference_mismatch:'models.unresolved',duplicate_model_reference:'models.unresolved',
       selection_revision_conflict:'models.conflict',selection_exists:'models.conflict',ambiguous_selection:'models.conflict',
       core_four_changed:'models.conflict',selection_tasks_mismatch:'models.conflict',selection_write_uncertain:'models.uncertain',
       selection_forbidden:'models.forbidden',permission_unverified:'models.forbidden',
@@ -3959,6 +3988,7 @@ body[data-auth=guest] #professor-panel { margin:0; }
       }
       state.modelsDraft=structuredClone(doc);state.modelsDraft.validated_locally=false;
       for (let i=1;i<=4;i++) {byId('model-name-'+i).value=doc.choices[i-1].name;byId('model-kind-'+i).value=doc.choices[i-1].kind;}
+      for (let i=1;i<=4;i++) byId('model-resource-'+i).value=String(doc.choices[i-1].omeka_ref?.id || '');
     }
     state.modelSelection=selection || null;state.modelPermissions=data.permissions || {};
     state.modelPreparation=null;state.modelsEditVersion=0;
@@ -3984,6 +4014,29 @@ body[data-auth=guest] #professor-panel { margin:0; }
     return selectionRequest(async current=>{
       const data=await backendRequest('/workspace/model-selection');
       if (current()) applySavedSelection(data);
+    });
+  }
+  async function loadModelCatalog() {
+    return selectionRequest(async current=>{
+      const data=await backendRequest('/workspace/models');
+      if (!current()) return;
+      if (data.survey?.id!==state.workspace.selected.id || !Array.isArray(data.models)
+          || data.models.some(m=>!Number.isSafeInteger(m.id) || m.id<=0 || typeof m.name!=='string'
+            || m.uri!=='https://humanum-p8.fr/omk_artificialinquiries/api/items/'+m.id || !Array.isArray(m.versions)
+            || m.versions.some(v=>typeof v.value!=='string'))
+          || new Set(data.models.map(m=>m.id)).size!==data.models.length) throw appError(msg('models.invalid'));
+      state.modelCatalog=data.models;
+      for (let i=1;i<=4;i++) {
+        const select=byId('model-resource-'+i), chosen=state.modelsDraft?.choices[i-1]?.omeka_ref?.id;
+        select.replaceChildren(new Option(tr('models.catalogNone'),''));
+        select.options[0].dataset.i18n='models.catalogNone';
+        for (const model of data.models) {
+          const label=model.name+' — '+model.versions.map(v=>v.value).join(', ')+' — ID '+model.id;
+          select.add(new Option(label,String(model.id)));
+        }
+        if (chosen) select.value=String(chosen);
+      }
+      paint(byId('models-server-message'),msg('models.catalogReady'));
     });
   }
   async function prepareModelSelection() {
@@ -4183,6 +4236,25 @@ body[data-auth=guest] #professor-panel { margin:0; }
     await workspaceAction(async () => {});
   }
   function bindEvents() {
+    for (let i=1;i<=4;i++) {
+      const label=document.createElement('label');label.htmlFor='model-resource-'+i;
+      label.className='rsp-form__label';label.dataset.i18n='models.catalogSelect';label.textContent=tr('models.catalogSelect');
+      const select=document.createElement('select');select.id='model-resource-'+i;select.className='rsp-form__select';
+      const empty=new Option(tr('models.catalogNone'),'');empty.dataset.i18n='models.catalogNone';select.add(empty);
+      byId('model-name-'+i).before(label,select);
+      select.addEventListener('change',()=>{
+        const model=(state.modelCatalog || []).find(m=>String(m.id)===select.value);
+        const previous=state.modelsDraft?.choices[i-1];
+        if (previous) {delete previous.omeka_ref;delete previous.executor_version;}
+        if (model) {
+          byId('model-name-'+i).value=model.name;
+          if (byId('model-kind-'+i).value==='human') byId('model-kind-'+i).value='generalist';
+        }
+      });
+      byId('model-name-'+i).addEventListener('input',()=>{select.value='';});
+      byId('model-kind-'+i).addEventListener('change',()=>{if(byId('model-kind-'+i).value==='human')select.value='';});
+    }
+    byId('models-catalog-load').addEventListener('click',loadModelCatalog);
     byId('models-load').addEventListener('click',()=>{
       if (!state.modelsEditVersion || confirm(tr('models.replace'))) loadModelSelection();
     });
