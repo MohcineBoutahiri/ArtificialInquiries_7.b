@@ -3,7 +3,7 @@
 <html lang="fr" dir="ltr">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; media-src blob:; img-src 'self' data:; connect-src https://artificialinquiries7b.alwaysdata.net/nv/; script-src 'sha256-wcDRe/xgb1Z1CUcyoadpyF5521IE1Yi+Nc8+xhigTC8='; style-src 'sha256-QCd+FiiKBcBnIg2eKJsRM5vWGxcmFRDw3mnfzYQMeOo='">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; media-src blob:; img-src 'self' data:; connect-src https://artificialinquiries7b.alwaysdata.net/nv/; script-src 'sha256-SlZWfJnCtIQwxxu9xK/rE0s/pRFp5+DmJLAad5g5RJ0='; style-src 'sha256-QCd+FiiKBcBnIg2eKJsRM5vWGxcmFRDw3mnfzYQMeOo='">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="Gestion des réponses Artificial Inquiries avec l’API Omeka S commune." data-i18n-content="app.description">
@@ -1039,7 +1039,8 @@ body[data-nav-collapsed=true] .rsp-nav{transform:translateX(-100%)}body[dir=rtl]
     "directory.current": "Votre exercice actuel",
     "directory.external": "Les exercices externes s’ouvrent dans un nouvel onglet.",
     "directory.overview": "Présentation de votre application",
-    "directory.unavailable": "Lien temporairement indisponible"
+    "directory.unavailable": "Lien temporairement indisponible",
+    "catalogue.title": "Catalogue commun"
   },
   "en": {
     "nav.menu": "Menu",
@@ -1578,7 +1579,8 @@ body[data-nav-collapsed=true] .rsp-nav{transform:translateX(-100%)}body[dir=rtl]
     "directory.current": "Your current exercise",
     "directory.external": "External exercises open in a new tab.",
     "directory.overview": "Your application overview",
-    "directory.unavailable": "Link temporarily unavailable"
+    "directory.unavailable": "Link temporarily unavailable",
+    "catalogue.title": "Shared catalogue"
   },
   "ar": {
     "nav.menu": "القائمة",
@@ -2117,7 +2119,8 @@ body[data-nav-collapsed=true] .rsp-nav{transform:translateX(-100%)}body[dir=rtl]
     "directory.current": "تمرينك الحالي",
     "directory.external": "تفتح التمارين الخارجية في علامة تبويب جديدة.",
     "directory.overview": "عرض تطبيقك",
-    "directory.unavailable": "الرابط غير متاح مؤقتاً"
+    "directory.unavailable": "الرابط غير متاح مؤقتاً",
+    "catalogue.title": "الفهرس المشترك"
   }
 };
   const LEGACY_MESSAGES = {
@@ -2556,6 +2559,7 @@ body[data-nav-collapsed=true] .rsp-nav{transform:translateX(-100%)}body[dir=rtl]
   }
   function syncNavigation() {
     const documentationLink=byId('documentation-link');if(documentationLink)documentationLink.href='documentation.html?lang='+language;
+    const catalogueLink=byId('catalogue-link');if(catalogueLink)catalogueLink.href='catalogue.html?lang='+language;
     if(!navigationReady)return;
     byId('nav-login').hidden=state.professor;document.body.dataset.auth=state.professor?'member':'guest';
     byId('export-panel').hidden=!state.professor;
@@ -2578,7 +2582,8 @@ body[data-nav-collapsed=true] .rsp-nav{transform:translateX(-100%)}body[dir=rtl]
     const breadcrumb=document.createElement('p');breadcrumb.id='pane-breadcrumb';breadcrumb.className='rsp-breadcrumb';
     const context=document.createElement('div');context.className='r42-context';context.innerHTML='<strong data-i18n="new.currentExercise"></strong><small id="context-survey"></small><small id="context-participant"></small>';context.querySelector('strong').textContent=tr('new.currentExercise');main.prepend(breadcrumb,context);
     const labels=paneIds.map((id,i)=>{const li=document.createElement('li'),a=document.createElement('a');if(id==='documentation-pane'){a.id='documentation-link';a.href='documentation.html?lang='+language;}else{a.href='#'+id;a.dataset.navTarget=id;}a.dataset.number=id==='models-panel'?'7B':String(i+1).padStart(2,'0');a.dataset.i18n=paneLabel(id);a.textContent=tr(paneLabel(id));li.append(a);return li;});
-    nav.querySelector('ul').replaceChildren(...labels);
+    const catalogueItem=document.createElement('li'),catalogueLink=document.createElement('a');catalogueLink.id='catalogue-link';catalogueLink.href='catalogue.html?lang='+language;catalogueLink.dataset.number='11';catalogueLink.dataset.i18n='catalogue.title';catalogueLink.textContent=tr('catalogue.title');catalogueItem.append(catalogueLink);
+    nav.querySelector('ul').replaceChildren(...labels,catalogueItem);
     const caption=document.createElement('p');caption.className='nav-caption';caption.dataset.i18n='r42.workspace';caption.textContent=tr('r42.workspace');nav.prepend(caption);
     const current=document.createElement('p');current.className='nav-current';current.dataset.i18n='new.currentExercise';current.textContent=tr('new.currentExercise');nav.prepend(current);
     const footer=document.createElement('p');footer.className='nav-footer';footer.dataset.i18n='r42.footer';footer.textContent=tr('r42.footer');nav.append(footer);

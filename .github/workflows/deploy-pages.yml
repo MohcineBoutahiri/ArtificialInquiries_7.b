@@ -66,7 +66,7 @@ jobs:
               r'''(?:key_identity|key_credential)["']?\s*[:=]\s*["'][^"']+["']''',
               re.I,
           )
-          sources = (Path('response.html'), Path('documentation.html'))
+          sources = (Path('response.html'), Path('documentation.html'), Path('catalogue.html'))
           for source in sources:
               if source.is_symlink() or not source.is_file():
                   raise SystemExit('Missing public HTML or unexpected symbolic link')
@@ -109,11 +109,11 @@ jobs:
               '</body></html>\n'
           )
           (public / 'index.html').write_text(index, encoding='utf-8')
-          if {p.name for p in public.iterdir()} != {'response.html', 'documentation.html', 'index.html'}:
+          if {p.name for p in public.iterdir()} != {'response.html', 'documentation.html', 'catalogue.html', 'index.html'}:
               raise SystemExit('Unexpected public artifact contents')
           with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as output:
               output.write('artifact_path=' + str(public) + '\n')
-          print('Prepared response.html, documentation.html and generated redirect only; no other repository files copied')
+          print('Prepared response.html, documentation.html, catalogue.html and generated redirect only; no other repository files copied')
           PY
       - uses: actions/upload-pages-artifact@v3
         with:
