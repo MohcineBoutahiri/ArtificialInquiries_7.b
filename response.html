@@ -3,7 +3,7 @@
 <html lang="fr" dir="ltr">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; media-src blob:; img-src 'self' data:; connect-src https://artificialinquiries7b.alwaysdata.net/nv/; script-src 'sha256-CHci1Gx4V2DMTRgejSc8AUTEPpO7vz/P6gDxztLGkeQ='; style-src 'sha256-/Lgm8rholnFYMfr+KiZuXdWe3oId4eQchSTNG8mRk/k='">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; media-src blob:; img-src 'self' data:; connect-src https://artificialinquiries7b.alwaysdata.net/nv/; script-src 'sha256-QEyyl9N99Gyk4jgYlKf6mQBGuvxRp5PLPrW4jN7u/ko='; style-src 'sha256-QCd+FiiKBcBnIg2eKJsRM5vWGxcmFRDw3mnfzYQMeOo='">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="Gestion des réponses Artificial Inquiries avec l’API Omeka S commune." data-i18n-content="app.description">
@@ -24,6 +24,10 @@ body[data-nav-collapsed=true] .rsp-nav{transform:translateX(-100%)}body[dir=rtl]
 @media(max-width:600px){body{font-size:14px}.rsp-main{padding:24px 18px}.rsp-header{padding:0 14px;gap:8px}.rsp-brand-link{gap:8px}.rsp-brand-name{font-size:12px}.rsp-header__tools{gap:8px}.rsp-language select{max-width:54px}.rsp-profile summary{max-width:90px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:8px}.rsp-profile__menu{width:260px}.rsp-model-grid,.rsp-auth-grid{grid-template-columns:1fr;gap:12px}.rsp-section-title,h1{font-size:25px}.rsp-button{min-height:40px}.rsp-form__input,.rsp-form__select{font-size:16px;min-height:40px}.r42-context{gap:6px;padding:12px 16px;margin-bottom:24px}.r42-context small:last-child{margin-inline-start:0}.r42-context strong{width:100%}.rsp-breadcrumb{font-size:12px}.r42-view-tasks{float:none;margin-bottom:16px}.r42-heading-actions{align-items:flex-start}.r42-heading-actions .rsp-button{font-size:12px}#exercise-list{grid-template-columns:1fr 1fr}#core-four-tasks article{display:block}#core-four-tasks article>*{margin:5px 0}.r42-order .rsp-button{min-height:36px;padding:6px}.rsp-auth-actions{align-items:stretch}#models-panel>.rsp-auth-actions .rsp-button{flex:1}dialog{padding:20px}dialog .rsp-dialog__footer .rsp-button{flex:1}.rsp-model-choice{padding:14px}.r42-order{position:static;justify-content:flex-end;margin-bottom:8px}.rsp-model-choice legend{float:none;width:auto}.rsp-nav a{min-height:44px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.r32-spinner:after{transform:translateX(100%)}}
 
+
+/* Public exercise directory: follows the existing pane and drawer layout. */
+.r42-directory-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-block:18px 24px}.r42-directory-heading h2{margin:0 0 10px;font-size:clamp(1.5rem,3vw,2rem);line-height:1.25;color:#0F172A}.r42-directory-heading p{max-width:68ch;color:#475569;margin:0;line-height:1.6}.r42-directory-total{display:flex;align-items:baseline;gap:6px;flex-shrink:0;border:1px solid #E2E8F0;border-radius:8px;padding:8px 12px;background:#FFFFFF;color:#1E40AF;font-size:.85rem}.r42-directory-total strong{font-size:1.25rem}.r42-directory-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.r42-exercise-card{display:flex;flex-direction:column;align-items:flex-start;min-width:0;min-height:202px;padding:22px;border:1px solid #E2E8F0;border-radius:10px;background:#FFFFFF;color:#0F172A}.r42-exercise-card[data-current]{border:2px solid #3B82F6;padding:21px}.r42-exercise-icon{width:24px;height:24px;color:#1E40AF;margin-block-end:14px;flex-shrink:0}.r42-exercise-card h3{margin:0 0 8px;font-size:1.1rem;line-height:1.45;color:#0F172A}.r42-exercise-card p{margin:0 0 10px;font-size:.85rem;line-height:1.5}.r42-exercise-current{color:#1E40AF;font-weight:650}.r42-exercise-card .r42-exercise-access{display:inline-flex;align-items:center;gap:7px;min-height:44px;margin-block-start:auto;color:#1E40AF;font-size:.9rem;text-underline-offset:3px;overflow-wrap:anywhere}.r42-exercise-access svg{width:15px;height:15px;flex-shrink:0}.r42-exercise-access:hover{text-decoration-thickness:2px}.r42-exercise-access:focus-visible{outline:3px solid #3B82F6;outline-offset:3px;border-radius:3px}.r42-directory-note{color:#475569;font-size:.85rem;margin-block:18px 0}
+@media(max-width:1250px){.r42-directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.r42-directory-grid{grid-template-columns:1fr;gap:14px}.r42-directory-heading{flex-direction:column;gap:14px}.r42-exercise-card{min-height:180px;padding:20px}.r42-exercise-card[data-current]{padding:19px}}
 </style>
 </head>
 <body class="rsp-app">
@@ -372,6 +376,12 @@ body[data-nav-collapsed=true] .rsp-nav{transform:translateX(-100%)}body[dir=rtl]
 <p class="rsp-note__text"><span data-i18n="crud.permissionsHelp">Vous pouvez modifier et supprimer vos propres réponses 7B selon vos droits Omeka. La suppression exige une confirmation. Les réponses des autres étudiants et les appartenances non vérifiées restent en lecture seule. Sur mobile, faites défiler le tableau.</span></p></div>
     <noscript>
 <p><span data-i18n="app.javascript">Activez JavaScript pour consulter l’API Omeka S.</span></p></noscript>
+
+    <section id="all-exercises-pane" aria-labelledby="all-exercises-heading">
+      <div class="r42-directory-heading"><div><h2 id="all-exercises-heading" data-i18n="directory.title">Tous les exercices</h2><p data-i18n="directory.description">Un projet universitaire de l’Université Paris 8 consacré aux pratiques des modèles de langage. Retrouvez les 14 interfaces du parcours Artificial Inquiries.</p></div><div class="r42-directory-total"><strong>14</strong><span data-i18n="directory.interfaces">interfaces</span></div></div>
+      <div class="r42-directory-grid"><article class="r42-exercise-card" data-exercise-code="1"><svg class="r42-exercise-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M9 8h6M9 12h6M9 16h4"></path></svg><h3><span data-i18n="directory.exercise">Exercice</span> <bdi>1</bdi></h3><a class="r42-exercise-access" href="https://antoinejarnoux.github.io/ArtificialInquiries_1/response.html" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" aria-describedby="directory-links-note"><span data-i18n="directory.access">Accéder à l’exercice</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4 10 14M10 5H5v15h15v-5"></path></svg></a></article><article class="r42-exercise-card" data-exercise-code="2.a"><svg class="r42-exercise-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M9 8h6M9 12h6M9 16h4"></path></svg><h3><span data-i18n="directory.exercise">Exercice</span> <bdi>2.a</bdi></h3><a class="r42-exercise-access" href="https://lalaoui-imene.github.io/ArtificialInquiries_2.a/response.html" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" aria-describedby="directory-links-note"><span data-i18n="directory.access">Accéder à l’exercice</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4 10 14M10 5H5v15h15v-5"></path></svg></a></article><article class="r42-exercise-card" data-exercise-code="2.b"><svg class="r42-exercise-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M9 8h6M9 12h6M9 16h4"></path></svg><h3><span data-i18n="directory.exercise">Exercice</span> <bdi>2.b</bdi></h3><a class="r42-exercise-access" href="https://farisgue.github.io/ArtificialInquiries_2.b/response.html" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" aria-describedby="directory-links-note"><span data-i18n="directory.access">Accéder à l’exercice</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4 10 14M10 5H5v15h15v-5"></path></svg></a></article><article class="r42-exercise-card" data-exercise-code="3.b"><svg class="r42-exercise-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M9 8h6M9 12h6M9 16h4"></path></svg><h3><span data-i18n="directory.exercise">Exercice</span> <bdi>3.b</bdi></h3><a class="r42-exercise-access" href="https://lamiaalaassel.github.io/ArtificialInquiries_3.b/response.html" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" aria-describedby="directory-links-note"><span data-i18n="directory.access">Accéder à l’exercice</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4 10 14M10 5H5v15h15v-5"></path></svg></a></article><article class="r42-exercise-card" data-exercise-code="4"><svg class="r42-exercise-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M9 8h6M9 12h6M9 16h4"></path></svg><h3><span data-i18n="directory.exercise">Exercice</span> <bdi>4</bdi></h3><a class="r42-exercise-access" href="https://lenaisi.github.io/ArtificialInquiries_4/response.html" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" aria-describedby="directory-links-note"><span data-i18n="directory.access">Accéder à l’exercice</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4 10 14M10 5H5v15h15v-5"></path></svg></a></article><article class="r42-exercise-card" data-exercise-code="5"><svg class="r42-exercise-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M9 8h6M9 12h6M9 16h4"></path></svg><h3><span data-i18n="directory.exercise">Exercice</span> <bdi>5</bdi></h3><a class="r42-exercise-access" href="https://lakabhakima45-cmd.github.io/ArtificialInquiries_5/response.html" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" aria-describedby="directory-links-note"><span data-i18n="directory.access">Accéder à l’exercice</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4 10 14M10 5H5v15h15v-5"></path></svg></a></article><article class="r42-exercise-card" data-exercise-code="6"><svg class="r42-exercise-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M9 8h6M9 12h6M9 16h4"></path></svg><h3><span data-i18n="directory.exercise">Exercice</span> <bdi>6 — 6A / 6B</bdi></h3><a class="r42-exercise-access" href="https://zakariaradi1.github.io/ArtificialInquiries_6/response.html" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" aria-describedby="directory-links-note"><span data-i18n="directory.access">Accéder à l’exercice</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4 10 14M10 5H5v15h15v-5"></path></svg></a></article><article class="r42-exercise-card" data-exercise-code="6.c"><svg class="r42-exercise-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M9 8h6M9 12h6M9 16h4"></path></svg><h3><span data-i18n="directory.exercise">Exercice</span> <bdi>6.c</bdi></h3><a class="r42-exercise-access" href="https://nachithatim.github.io/ArtificialInquiries_6.c/response.html" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" aria-describedby="directory-links-note"><span data-i18n="directory.access">Accéder à l’exercice</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4 10 14M10 5H5v15h15v-5"></path></svg></a></article><article class="r42-exercise-card" data-exercise-code="7.b" data-current><svg class="r42-exercise-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M9 8h6M9 12h6M9 16h4"></path></svg><h3 id="directory-exercise-7b-title"><span data-i18n="directory.exercise">Exercice</span> <bdi>7.b</bdi></h3><p lang="en">Choosing the Models</p><p class="r42-exercise-current" data-i18n="directory.current">Votre exercice actuel</p><a class="r42-exercise-access" href="https://mohcineboutahiri.github.io/ArtificialInquiries_7.b/response.html" data-nav-target="exercise-intro" aria-describedby="directory-exercise-7b-title"><span data-i18n="directory.access">Accéder à l’exercice</span></a></article><article class="r42-exercise-card" data-exercise-code="8"><svg class="r42-exercise-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M9 8h6M9 12h6M9 16h4"></path></svg><h3><span data-i18n="directory.exercise">Exercice</span> <bdi>8</bdi></h3><a class="r42-exercise-access" href="https://marouabenjelloun.github.io/ArtificialInquiries_8/response.html" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" aria-describedby="directory-links-note"><span data-i18n="directory.access">Accéder à l’exercice</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4 10 14M10 5H5v15h15v-5"></path></svg></a></article><article class="r42-exercise-card" data-exercise-code="10.a"><svg class="r42-exercise-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M9 8h6M9 12h6M9 16h4"></path></svg><h3><span data-i18n="directory.exercise">Exercice</span> <bdi>10.a</bdi></h3><a class="r42-exercise-access" href="https://danilblm.github.io/ArtificialInquiries_10.a/response.html" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" aria-describedby="directory-links-note"><span data-i18n="directory.access">Accéder à l’exercice</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4 10 14M10 5H5v15h15v-5"></path></svg></a></article><article class="r42-exercise-card" data-exercise-code="11"><svg class="r42-exercise-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M9 8h6M9 12h6M9 16h4"></path></svg><h3><span data-i18n="directory.exercise">Exercice</span> <bdi>11</bdi></h3><a class="r42-exercise-access" href="https://tasnimhassan.github.io/ArtificialInquiries_11/response.html" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" aria-describedby="directory-links-note"><span data-i18n="directory.access">Accéder à l’exercice</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4 10 14M10 5H5v15h15v-5"></path></svg></a></article><article class="r42-exercise-card" data-exercise-code="12"><svg class="r42-exercise-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M9 8h6M9 12h6M9 16h4"></path></svg><h3><span data-i18n="directory.exercise">Exercice</span> <bdi>12</bdi></h3><a class="r42-exercise-access" href="https://gihamos.github.io/ArtificialInquiries_12/response.html" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" aria-describedby="directory-links-note"><span data-i18n="directory.access">Accéder à l’exercice</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4 10 14M10 5H5v15h15v-5"></path></svg></a></article><article class="r42-exercise-card" data-exercise-code="13"><svg class="r42-exercise-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M9 8h6M9 12h6M9 16h4"></path></svg><h3><span data-i18n="directory.exercise">Exercice</span> <bdi>13</bdi></h3><a class="r42-exercise-access" href="https://kasdiines.github.io/ArtificialInquiries_13/response.html" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" aria-describedby="directory-links-note"><span data-i18n="directory.access">Accéder à l’exercice</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4 10 14M10 5H5v15h15v-5"></path></svg></a></article></div>
+      <p class="r42-directory-note" id="directory-links-note" data-i18n="directory.external">Les exercices externes s’ouvrent dans un nouvel onglet.</p>
+    </section>
   </main>
   <dialog id="omeka-login-dialog" class="rsp-dialog rsp-dialog--compact" aria-labelledby="omeka-login-title">
     <h2 id="omeka-login-title"><span data-i18n="api.loginTitle">Connexion avec Omeka S</span></h2>
@@ -1020,7 +1030,15 @@ body[data-nav-collapsed=true] .rsp-nav{transform:translateX(-100%)}body[dir=rtl]
     "r42.voiceCorrections": "Propositions orthographiques à confirmer — aucune ressource ni version n’est sélectionnée :",
     "r42.voiceInsertion": "Insertion dans le champ",
     "r42.voiceReplace": "Remplacer le contenu du champ",
-    "r42.voiceAtCursor": "Insérer au curseur / remplacer la sélection initiale"
+    "r42.voiceAtCursor": "Insérer au curseur / remplacer la sélection initiale",
+    "directory.title": "Tous les exercices",
+    "directory.description": "Un projet universitaire de l’Université Paris 8 consacré aux pratiques des modèles de langage. Retrouvez les 14 interfaces du parcours Artificial Inquiries.",
+    "directory.interfaces": "interfaces",
+    "directory.exercise": "Exercice",
+    "directory.access": "Accéder à l’exercice",
+    "directory.current": "Votre exercice actuel",
+    "directory.external": "Les exercices externes s’ouvrent dans un nouvel onglet.",
+    "directory.overview": "Présentation de votre application"
   },
   "en": {
     "nav.menu": "Menu",
@@ -1550,7 +1568,15 @@ body[data-nav-collapsed=true] .rsp-nav{transform:translateX(-100%)}body[dir=rtl]
     "r42.voiceCorrections": "Spelling suggestions to confirm — no resource or version is selected:",
     "r42.voiceInsertion": "Insert into the field",
     "r42.voiceReplace": "Replace the field contents",
-    "r42.voiceAtCursor": "Insert at the original cursor / replace the original selection"
+    "r42.voiceAtCursor": "Insert at the original cursor / replace the original selection",
+    "directory.title": "All exercises",
+    "directory.description": "A Université Paris 8 project exploring language model practices. Browse the 14 interfaces in the Artificial Inquiries course.",
+    "directory.interfaces": "interfaces",
+    "directory.exercise": "Exercise",
+    "directory.access": "Open exercise",
+    "directory.current": "Your current exercise",
+    "directory.external": "External exercises open in a new tab.",
+    "directory.overview": "Your application overview"
   },
   "ar": {
     "nav.menu": "القائمة",
@@ -2080,7 +2106,15 @@ body[data-nav-collapsed=true] .rsp-nav{transform:translateX(-100%)}body[dir=rtl]
     "r42.voiceCorrections": "اقتراحات إملائية للتأكيد — لا يتم اختيار أي مورد أو إصدار:",
     "r42.voiceInsertion": "الإدراج في الحقل",
     "r42.voiceReplace": "استبدال محتوى الحقل",
-    "r42.voiceAtCursor": "الإدراج عند المؤشر الأصلي / استبدال التحديد الأصلي"
+    "r42.voiceAtCursor": "الإدراج عند المؤشر الأصلي / استبدال التحديد الأصلي",
+    "directory.title": "جميع التمارين",
+    "directory.description": "مشروع جامعي بجامعة باريس 8 لدراسة ممارسات نماذج اللغة. تصفح الواجهات الأربع عشرة لمسار Artificial Inquiries.",
+    "directory.interfaces": "واجهة",
+    "directory.exercise": "التمرين",
+    "directory.access": "فتح التمرين",
+    "directory.current": "تمرينك الحالي",
+    "directory.external": "تفتح التمارين الخارجية في علامة تبويب جديدة.",
+    "directory.overview": "عرض تطبيقك"
   }
 };
   const LEGACY_MESSAGES = {
@@ -2468,12 +2502,12 @@ body[data-nav-collapsed=true] .rsp-nav{transform:translateX(-100%)}body[dir=rtl]
   let navigationReady = false;
   const mobileNavigation = window.matchMedia('(max-width:1100px)');
 
-  const paneIds=['exercise-intro','account-pane','workspace-panel','core-four-panel','models-panel','selections-stage','inputs-pane','export-panel','documentation-pane'];
+  const paneIds=['exercise-intro','account-pane','workspace-panel','core-four-panel','models-panel','selections-stage','inputs-pane','export-panel','documentation-pane','all-exercises-pane'];
   let activePane='exercise-intro', confirmationResolve=null;
   function visibleSection(id) {
     if(id==='professor-panel' || id==='connection-panel')id='account-pane';
     if(id==='inputs-panel')id='inputs-pane';
-    return paneIds.includes(id) && (['exercise-intro','account-pane','documentation-pane'].includes(id) || Boolean(state.professor && state.verified));
+    return paneIds.includes(id) && (['exercise-intro','account-pane','documentation-pane','all-exercises-pane'].includes(id) || Boolean(state.professor && state.verified));
   }
   function setNavigationOpen(open,restoreFocus=false) {
     const expanded=Boolean(open);
@@ -2485,7 +2519,7 @@ body[data-nav-collapsed=true] .rsp-nav{transform:translateX(-100%)}body[dir=rtl]
     if(restoreFocus)byId('nav-toggle').focus();
   }
   function activateSection(id){for(const a of byId('main-navigation').querySelectorAll('[data-nav-target]'))if(a.dataset.navTarget===id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}
-  function paneLabel(id){return {'exercise-intro':'nav.overview','account-pane':'r42.account','workspace-panel':'workspace.title','core-four-panel':'core.title','models-panel':'models.title','selections-stage':'r41.selections','inputs-pane':'r42.previous','export-panel':'nav.export','documentation-pane':'r42.documentation'}[id];}
+  function paneLabel(id){return {'exercise-intro':'nav.overview','account-pane':'r42.account','workspace-panel':'workspace.title','core-four-panel':'core.title','models-panel':'models.title','selections-stage':'r41.selections','inputs-pane':'r42.previous','export-panel':'nav.export','documentation-pane':'r42.documentation','all-exercises-pane':'directory.title'}[id];}
   function navigateToSection(id) {
     if(id==='professor-panel' || id==='connection-panel')id='account-pane';
     if(id==='inputs-panel')id='inputs-pane';
@@ -2503,7 +2537,7 @@ body[data-nav-collapsed=true] .rsp-nav{transform:translateX(-100%)}body[dir=rtl]
     if(!visibleSection(activePane))activePane=state.professor?'account-pane':'exercise-intro';
     for(const id of paneIds){const el=byId(id);el.toggleAttribute('data-pane-active',id===activePane);el.inert=id!==activePane;}
     activateSection(activePane);
-    paint(byId('pane-breadcrumb'),{parts:['Artificial Inquiries / ',msg('new.currentExercise'),' / ',msg(paneLabel(activePane))],separator:''});
+    paint(byId('pane-breadcrumb'),{parts:activePane==='all-exercises-pane'?['Artificial Inquiries / ',msg('directory.title')]:['Artificial Inquiries / ',msg('new.currentExercise'),' / ',msg(paneLabel(activePane))],separator:''});
     const survey=state.workspace?.selected,participant=state.workspace?.participant;
     byId('context-survey').textContent=survey?survey.title+' · ID '+survey.id:tr('r42.noSurvey');
     byId('context-participant').textContent=participant?tr('r42.participant')+' '+participant.id+(state.verifiedIdentity?.name?' · '+state.verifiedIdentity.name:''):tr('r42.noParticipant');
@@ -2536,7 +2570,7 @@ body[data-nav-collapsed=true] .rsp-nav{transform:translateX(-100%)}body[dir=rtl]
     const dh=originalDocs.querySelector('h3');const docsHeading=document.createElement('h2');docsHeading.dataset.i18n='r42.documentation';docsHeading.textContent=tr('r42.documentation');dh.replaceWith(docsHeading);
     for(const a of docs.querySelectorAll('a[href^="#"]'))a.dataset.navTarget=a.getAttribute('href').slice(1);
     const previous=document.createElement('section');previous.id='inputs-pane';main.append(previous);previous.append(byId('inputs-open'),byId('inputs-panel'));
-    const exercisesTitle=document.createElement('h2');exercisesTitle.dataset.i18n='new.exercises';exercisesTitle.textContent=tr('new.exercises');byId('exercise-intro').append(exercisesTitle,byId('exercise-list-load'),byId('exercise-list'));
+    const exercisesTitle=document.createElement('h2');exercisesTitle.dataset.i18n='directory.title';exercisesTitle.textContent=tr('directory.title');byId('exercise-intro').append(exercisesTitle,byId('exercise-list-load'),byId('exercise-list'));
     const exerciseMessage=document.createElement('p');exerciseMessage.id='exercise-message';exerciseMessage.setAttribute('role','status');byId('exercise-list').before(exerciseMessage);
     const breadcrumb=document.createElement('p');breadcrumb.id='pane-breadcrumb';breadcrumb.className='rsp-breadcrumb';
     const context=document.createElement('div');context.className='r42-context';context.innerHTML='<strong data-i18n="new.currentExercise"></strong><small id="context-survey"></small><small id="context-participant"></small>';context.querySelector('strong').textContent=tr('new.currentExercise');main.prepend(breadcrumb,context);
@@ -2632,7 +2666,7 @@ body[data-nav-collapsed=true] .rsp-nav{transform:translateX(-100%)}body[dir=rtl]
     byId('workspace-panel').hidden = !state.professor;
     const workspaceEnabled = state.verified && ['google','github','cas'].includes(state.provider);
     for (const el of byId('workspace-panel').querySelectorAll('button, input, select')) el.disabled = !workspaceEnabled || state.workspaceBusy || state.surveyManagementBusy;
-    byId('exercise-list-load').disabled=!workspaceEnabled || state.workspaceBusy || state.exercisesBusy || !state.workspace?.selected;
+    byId('exercise-list-load').disabled=false;
     byId('workspace-create-form').querySelector('[type=submit]').disabled = !workspaceEnabled || state.workspaceBusy || !state.surveyPreview;
     const busy = state.busy || state.connecting || state.loading || state.dialogLoading;
     byId('test-connection').disabled = busy || state.verified;
@@ -4182,24 +4216,7 @@ body[data-nav-collapsed=true] .rsp-nav{transform:translateX(-100%)}body[dir=rtl]
       clearModelChoices();state.modelsLoadScheduled=true;syncControls();paint(byId('models-server-message'),msg('new.deleted'));
     });
   }
-  async function loadExercises() {
-    if(!state.verified || state.exercisesBusy || !state.workspace?.selected)return;
-    const generation=state.generation,survey=state.workspace?.selected?.id;
-    state.exercisesBusy=true;byId('exercise-list-load').disabled=true;
-    try {
-      const data=await backendRequest('/workspace/exercises');
-      if(generation!==state.generation || survey!==state.workspace?.selected?.id)return;
-      if(data.survey?.id!==survey || !Array.isArray(data.exercises))throw appError(msg('models.invalid'));
-      paint(byId('exercise-message'),'');const list=byId('exercise-list');list.replaceChildren();
-      const order=row=>{const m=String(row.code).match(/^(\d+)\s*[.\s-]*([a-z]*)$/i);return m?[Number(m[1]),m[2].toLowerCase()]:[Infinity,String(row.code)];};
-      data.exercises.sort((a,b)=>order(a)[0]-order(b)[0] || order(a)[1].localeCompare(order(b)[1]) || a.id-b.id);
-      for(const row of data.exercises) {
-        if(!Number.isSafeInteger(row.id) || row.uri!=='https://humanum-p8.fr/omk_artificialinquiries/api/items/'+row.id || typeof row.title!=='string')throw appError(msg('models.invalid'));
-        const li=document.createElement('li'),a=document.createElement('a');a.textContent=row.title;a.href=row.uri;a.target='_blank';a.rel='noopener noreferrer';if(String(row.code).replace(/[.\s-]/g,'').toLowerCase()==='7b')li.setAttribute('aria-current','step');li.append(a);list.append(li);
-      }
-    } catch(error){if(generation===state.generation && survey===state.workspace?.selected?.id)paint(byId('exercise-message'),errorMessage(error));}
-    finally {if(generation===state.generation && survey===state.workspace?.selected?.id){state.exercisesBusy=false;syncControls();}}
-  }
+  function loadExercises() { navigateToSection('all-exercises-pane'); }
   async function prepareModelSelection() {
     if (!checkModelChoices()) return;
     const document=structuredClone(state.modelsDraft), expected_revision=state.modelSelection?.revision || null;
