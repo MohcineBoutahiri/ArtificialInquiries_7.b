@@ -3,7 +3,7 @@
 <html lang="fr" dir="ltr">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; media-src blob:; img-src 'self' data:; connect-src https://artificialinquiries7b.alwaysdata.net/nv/; script-src 'sha256-sT/rnBDNBioFmpYmBk/uGmCR1uj1mbmBNbW9cU14SRs='; style-src 'sha256-/Lgm8rholnFYMfr+KiZuXdWe3oId4eQchSTNG8mRk/k='">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; media-src blob:; img-src 'self' data:; connect-src https://artificialinquiries7b.alwaysdata.net/nv/; script-src 'sha256-zvZXuFYOiAfXwnQL2GpJ6AgWm9X3lRm3E740Xp+gfnM='; style-src 'sha256-/Lgm8rholnFYMfr+KiZuXdWe3oId4eQchSTNG8mRk/k='">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="Gestion des réponses Artificial Inquiries avec l’API Omeka S commune." data-i18n-content="app.description">
@@ -985,14 +985,14 @@ body[data-nav-collapsed=true] .rsp-nav{transform:translateX(-100%)}body[dir=rtl]
     "r42.voice": "Dictée vocale",
     "r42.voiceField": "Champ : {field}",
     "r42.voiceLanguage": "Langue de dictée",
-    "r42.voiceStart": "Démarrer le microphone",
-    "r42.voiceRecord": "Conserver un audio temporaire pour le réécouter",
-    "r42.voicePrivacy": "La reconnaissance vocale peut transmettre votre voix au service du navigateur. Aucun audio n’est envoyé à Alwaysdata. La copie de réécoute reste temporairement dans cet onglet.",
+    "r42.voiceStart": "Démarrer / reprendre",
+    "r42.voiceRecord": "Mode mémo audio seul (sans transcription)",
+    "r42.voicePrivacy": "Le navigateur peut transmettre votre voix à son service de reconnaissance. Aucun audio n’est envoyé à Alwaysdata. La dictée et le mémo audio sont deux modes séparés. Le mémo reste uniquement dans cet onglet jusqu’à sa fermeture.",
     "r42.voiceTranscript": "Transcription — modifiable avant insertion",
     "r42.voiceInsert": "Insérer le texte",
     "r42.voiceRestart": "Recommencer",
     "r42.voiceStop": "Arrêter",
-    "r42.voiceReady": "Prêt. Vous pouvez aussi saisir le texte manuellement.",
+    "r42.voiceReady": "Vous pouvez démarrer ou saisir le texte. La disponibilité réelle dépend du navigateur, de ses permissions et de son service de reconnaissance.",
     "r42.voiceListening": "Microphone actif. Parlez naturellement.",
     "r42.voiceStopped": "Écoute terminée. Relisez et corrigez le texte avant insertion.",
     "r42.voiceUnsupported": "Reconnaissance vocale indisponible. Utilisez la saisie manuelle ou la dictée de votre clavier.",
@@ -1002,7 +1002,7 @@ body[data-nav-collapsed=true] .rsp-nav{transform:translateX(-100%)}body[dir=rtl]
     "r42.voiceNoSpeech": "Aucune parole reconnue. Recommencez ou saisissez le texte.",
     "r42.voiceError": "La reconnaissance a été interrompue. Votre transcription reste modifiable.",
     "r42.voicePermission": "Autorisation du microphone en attente. Vous pouvez annuler.",
-    "r42.voiceAudioError": "Réécoute audio indisponible. La transcription reste utilisable.",
+    "r42.voiceAudioError": "Mémo audio indisponible. Arrêtez puis choisissez le mode dictée, ou saisissez le texte.",
     "r42.voiceChanged": "Le contexte du champ a changé. La dictée a été annulée.",
     "r42.confirm": "Confirmer l’opération",
     "r42.cancel": "Annuler",
@@ -1010,7 +1010,17 @@ body[data-nav-collapsed=true] .rsp-nav{transform:translateX(-100%)}body[dir=rtl]
     "r42.cas": "Connexion universitaire CAS",
     "r42.collapse": "Réduire ou ouvrir le menu",
     "r42.draft": "Les changements restent un brouillon jusqu’à la confirmation du serveur.",
-    "r42.saved": "Dernière sélection enregistrée"
+    "r42.saved": "Dernière sélection enregistrée",
+    "r42.voiceServiceDenied": "Le service de reconnaissance est désactivé ou refusé par ce navigateur ou sa politique. La saisie manuelle reste disponible.",
+    "r42.voiceLanguageUnsupported": "Cette langue n’est pas prise en charge par le service de reconnaissance. Choisissez une autre langue ou saisissez le texte.",
+    "r42.voiceTimeout": "La durée maximale de deux minutes est atteinte. Le microphone a été arrêté ; vous pouvez reprendre volontairement.",
+    "r42.voiceMemoReady": "Mémo audio seul : démarrez pour enregistrer. Aucune transcription simultanée.",
+    "r42.voiceMemo": "Enregistrement du mémo audio. Aucune transcription dans ce mode.",
+    "r42.voiceMemoStopped": "Mémo audio terminé et disponible en réécoute temporaire. Décochez ce mode pour dicter du texte.",
+    "r42.voiceCorrections": "Propositions orthographiques à confirmer — aucune ressource ni version n’est sélectionnée :",
+    "r42.voiceInsertion": "Insertion dans le champ",
+    "r42.voiceReplace": "Remplacer le contenu du champ",
+    "r42.voiceAtCursor": "Insérer au curseur / remplacer la sélection initiale"
   },
   "en": {
     "nav.menu": "Menu",
@@ -1505,14 +1515,14 @@ body[data-nav-collapsed=true] .rsp-nav{transform:translateX(-100%)}body[dir=rtl]
     "r42.voice": "Voice dictation",
     "r42.voiceField": "Field: {field}",
     "r42.voiceLanguage": "Dictation language",
-    "r42.voiceStart": "Start microphone",
-    "r42.voiceRecord": "Keep temporary audio for playback",
-    "r42.voicePrivacy": "Speech recognition may send your voice to the browser provider. No audio is sent to Alwaysdata. The playback copy is kept temporarily in this tab.",
+    "r42.voiceStart": "Start / resume",
+    "r42.voiceRecord": "Audio memo only (no transcription)",
+    "r42.voicePrivacy": "The browser may send your voice to its speech service. No audio is sent to Alwaysdata. Dictation and audio memo are separate modes. The memo stays only in this tab until it is closed.",
     "r42.voiceTranscript": "Transcript — edit before inserting",
     "r42.voiceInsert": "Insert text",
     "r42.voiceRestart": "Start again",
     "r42.voiceStop": "Stop",
-    "r42.voiceReady": "Ready. You can also type the text manually.",
+    "r42.voiceReady": "Start or type manually. Actual availability depends on the browser, its permissions and its speech service.",
     "r42.voiceListening": "Microphone active. Speak naturally.",
     "r42.voiceStopped": "Listening ended. Review and edit the text before inserting.",
     "r42.voiceUnsupported": "Speech recognition unavailable. Type manually or use keyboard dictation.",
@@ -1522,7 +1532,7 @@ body[data-nav-collapsed=true] .rsp-nav{transform:translateX(-100%)}body[dir=rtl]
     "r42.voiceNoSpeech": "No speech recognized. Try again or type manually.",
     "r42.voiceError": "Recognition interrupted. You can still edit the transcript.",
     "r42.voicePermission": "Waiting for microphone permission. You can cancel.",
-    "r42.voiceAudioError": "Audio playback unavailable. You can still use the transcript.",
+    "r42.voiceAudioError": "Audio memo unavailable. Stop and choose dictation, or type manually.",
     "r42.voiceChanged": "The field context changed. Dictation was cancelled.",
     "r42.confirm": "Confirm operation",
     "r42.cancel": "Cancel",
@@ -1530,7 +1540,17 @@ body[data-nav-collapsed=true] .rsp-nav{transform:translateX(-100%)}body[dir=rtl]
     "r42.cas": "University CAS sign in",
     "r42.collapse": "Collapse or open menu",
     "r42.draft": "Changes remain a draft until the server confirms the save.",
-    "r42.saved": "Last saved selection"
+    "r42.saved": "Last saved selection",
+    "r42.voiceServiceDenied": "This browser or its policy disabled or denied the speech service. Manual input remains available.",
+    "r42.voiceLanguageUnsupported": "This language is not supported by the speech service. Choose another language or type manually.",
+    "r42.voiceTimeout": "The two-minute limit was reached. Capture was stopped; you can choose to resume.",
+    "r42.voiceMemoReady": "Audio memo only: start to record. No simultaneous transcription.",
+    "r42.voiceMemo": "Recording audio memo. No transcription in this mode.",
+    "r42.voiceMemoStopped": "Audio memo stopped and available for temporary playback. Uncheck this mode to dictate text.",
+    "r42.voiceCorrections": "Spelling suggestions to confirm — no resource or version is selected:",
+    "r42.voiceInsertion": "Insert into the field",
+    "r42.voiceReplace": "Replace the field contents",
+    "r42.voiceAtCursor": "Insert at the original cursor / replace the original selection"
   },
   "ar": {
     "nav.menu": "القائمة",
@@ -2025,14 +2045,14 @@ body[data-nav-collapsed=true] .rsp-nav{transform:translateX(-100%)}body[dir=rtl]
     "r42.voice": "الإملاء الصوتي",
     "r42.voiceField": "الحقل: {field}",
     "r42.voiceLanguage": "لغة الإملاء",
-    "r42.voiceStart": "تشغيل الميكروفون",
-    "r42.voiceRecord": "الاحتفاظ بصوت مؤقت لإعادة الاستماع",
-    "r42.voicePrivacy": "قد يرسل التعرف الصوتي صوتك إلى خدمة المتصفح. لا يُرسل الصوت إلى Alwaysdata. تبقى نسخة الاستماع مؤقتا في علامة التبويب.",
+    "r42.voiceStart": "بدء / استئناف",
+    "r42.voiceRecord": "مذكرة صوتية فقط (دون تحويل إلى نص)",
+    "r42.voicePrivacy": "قد يرسل المتصفح صوتك إلى خدمة التعرف الخاصة به. لا يُرسل الصوت إلى Alwaysdata. الإملاء والمذكرة الصوتية وضعان منفصلان. تبقى المذكرة في علامة التبويب فقط حتى إغلاقها.",
     "r42.voiceTranscript": "النص — قابل للتعديل قبل الإدراج",
     "r42.voiceInsert": "إدراج النص",
     "r42.voiceRestart": "البدء من جديد",
     "r42.voiceStop": "إيقاف",
-    "r42.voiceReady": "جاهز. يمكنك أيضا كتابة النص يدويا.",
+    "r42.voiceReady": "يمكنك البدء أو الكتابة يدوياً. يعتمد التشغيل الفعلي على المتصفح وأذوناته وخدمة التعرف.",
     "r42.voiceListening": "الميكروفون نشط. تحدث بشكل طبيعي.",
     "r42.voiceStopped": "انتهى الاستماع. راجع النص وصححه قبل الإدراج.",
     "r42.voiceUnsupported": "التعرف الصوتي غير متاح. اكتب يدويا أو استخدم إملاء لوحة المفاتيح.",
@@ -2042,7 +2062,7 @@ body[data-nav-collapsed=true] .rsp-nav{transform:translateX(-100%)}body[dir=rtl]
     "r42.voiceNoSpeech": "لم يتم التعرف على كلام. أعد المحاولة أو اكتب يدويا.",
     "r42.voiceError": "توقف التعرف. يبقى النص قابلا للتعديل.",
     "r42.voicePermission": "في انتظار إذن الميكروفون. يمكنك الإلغاء.",
-    "r42.voiceAudioError": "إعادة الاستماع غير متاحة. يمكنك استخدام النص.",
+    "r42.voiceAudioError": "المذكرة الصوتية غير متاحة. توقف واختر الإملاء أو اكتب يدوياً.",
     "r42.voiceChanged": "تغير سياق الحقل. أُلغي الإملاء.",
     "r42.confirm": "تأكيد العملية",
     "r42.cancel": "إلغاء",
@@ -2050,7 +2070,17 @@ body[data-nav-collapsed=true] .rsp-nav{transform:translateX(-100%)}body[dir=rtl]
     "r42.cas": "الدخول الجامعي CAS",
     "r42.collapse": "فتح القائمة أو طيها",
     "r42.draft": "تبقى التغييرات مسودة حتى يؤكد الخادم الحفظ.",
-    "r42.saved": "آخر اختيار محفوظ"
+    "r42.saved": "آخر اختيار محفوظ",
+    "r42.voiceServiceDenied": "خدمة التعرف معطلة أو مرفوضة من المتصفح أو سياسته. تظل الكتابة اليدوية متاحة.",
+    "r42.voiceLanguageUnsupported": "لا تدعم خدمة التعرف هذه اللغة. اختر لغة أخرى أو اكتب يدوياً.",
+    "r42.voiceTimeout": "تم بلوغ حد الدقيقتين وإيقاف الالتقاط. يمكنك الاستئناف باختيارك.",
+    "r42.voiceMemoReady": "مذكرة صوتية فقط: ابدأ التسجيل. لا يوجد تحويل متزامن إلى نص.",
+    "r42.voiceMemo": "جار تسجيل المذكرة الصوتية. لا يوجد تحويل إلى نص في هذا الوضع.",
+    "r42.voiceMemoStopped": "توقف تسجيل المذكرة وهي متاحة للاستماع المؤقت. ألغ هذا الوضع لإملاء النص.",
+    "r42.voiceCorrections": "اقتراحات إملائية للتأكيد — لا يتم اختيار أي مورد أو إصدار:",
+    "r42.voiceInsertion": "الإدراج في الحقل",
+    "r42.voiceReplace": "استبدال محتوى الحقل",
+    "r42.voiceAtCursor": "الإدراج عند المؤشر الأصلي / استبدال التحديد الأصلي"
   }
 };
   const LEGACY_MESSAGES = {
@@ -2838,7 +2868,7 @@ body[data-nav-collapsed=true] .rsp-nav{transform:translateX(-100%)}body[dir=rtl]
     } else updateProcessing();
   }
 
-  let speechSession=null;
+  let speechSession=null, voiceLanguage=null;
   const dictationFields=['model-name-1','model-name-2','model-name-3','model-name-4','new-model-name','new-model-provider','new-model-version','new-model-description','workspace-title','survey-edit-title','response-title','response-content'];
   function voiceStatus(key,error=false){paint(byId('voice-status'),msg(key));byId('voice-status').dataset.error=String(error);paint(byId('speech-status'),msg(key));}
   function syncDictationControls(){
@@ -2847,100 +2877,180 @@ body[data-nav-collapsed=true] .rsp-nav{transform:translateX(-100%)}body[dir=rtl]
       button.setAttribute('aria-pressed',String(speechSession?.field===field));paint(button,msg('new.dictate'));
     }
   }
+  function voiceContext(entry){return speechSession===entry && entry.generation===state.generation && entry.survey===state.workspace?.selected?.id && entry.field.isConnected && !entry.field.disabled && !entry.field.readOnly && !entry.field.closest('[inert]') && entry.original===entry.field.value;}
   function cleanVoiceAudio(entry){
     if(entry.audioUrl){URL.revokeObjectURL(entry.audioUrl);entry.audioUrl=null;}
     byId('voice-audio').pause();byId('voice-audio').removeAttribute('src');byId('voice-audio').hidden=true;
   }
+  function syncVoiceCapture(entry){
+    if(speechSession!==entry)return;
+    const busy=Boolean(entry.capture), audio=byId('voice-record').checked;
+    byId('voice-dialog').dataset.recording=String(entry.recording);
+    byId('voice-start').disabled=busy || !(audio?(navigator.mediaDevices?.getUserMedia && window.MediaRecorder):(window.SpeechRecognition || window.webkitSpeechRecognition)) || !window.isSecureContext;
+    byId('voice-stop').disabled=!busy || Boolean(entry.capture?.stopping);
+    for(const id of ['voice-language','voice-record','voice-restart','voice-english','voice-insertion'])byId(id).disabled=busy;
+    byId('voice-transcript').readOnly=busy;
+    byId('voice-insert').disabled=busy || !byId('voice-transcript').value.trim();
+    renderVoiceCorrections(entry);
+  }
+  function releaseVoiceCapture(entry,attempt,abort=false){
+    if(!attempt)return;
+    clearInterval(attempt.ticker);clearTimeout(attempt.limit);clearTimeout(attempt.stopTimer);
+    const recognition=attempt.recognition;
+    if(recognition){
+      recognition.onstart=recognition.onresult=recognition.onerror=recognition.onend=null;
+      if(abort)try{recognition.abort();}catch{}
+    }
+    const recorder=attempt.recorder;
+    if(recorder){recorder.onstop=recorder.ondataavailable=recorder.onerror=null;if(recorder.state!=='inactive')try{recorder.stop();}catch{}}
+    attempt.stream?.getTracks().forEach(track=>track.stop());attempt.stream=null;
+    if(entry.capture===attempt){entry.capture=null;entry.recognition=null;entry.stream=null;entry.recorder=null;entry.pending=false;entry.recording=false;syncVoiceCapture(entry);}
+  }
   function stopVoiceCapture(entry,abort=false){
-    if(!entry)return;
-    clearInterval(entry.ticker);entry.ticker=null;clearTimeout(entry.limit);entry.limit=null;
-    if(entry.recognition){const recognition=entry.recognition;entry.recognition=null;try{abort?recognition.abort():recognition.stop();}catch{}}
-    if(entry.recorder && entry.recorder.state!=='inactive'){try{entry.recorder.stop();}catch{}}
-    entry.stream?.getTracks().forEach(t=>t.stop());entry.stream=null;entry.recording=false;entry.pending=false;
-    byId('voice-dialog').dataset.recording='false';byId('voice-stop').disabled=true;byId('voice-start').disabled=false;byId('voice-language').disabled=false;byId('voice-record').disabled=false;byId('voice-restart').disabled=false;
-    if(speechSession===entry)byId('voice-insert').disabled=!byId('voice-transcript').value.trim();
+    const attempt=entry?.capture;if(!attempt)return;
+    if(abort){releaseVoiceCapture(entry,attempt,true);return;}
+    if(attempt.stopping)return;
+    attempt.stopping=true;entry.pending=true;entry.recording=false;
+    clearInterval(attempt.ticker);clearTimeout(attempt.limit);syncVoiceCapture(entry);
+    // Keep result handlers until end: engines may deliver the final words after stop().
+    try{
+      if(attempt.recognition)attempt.recognition.stop();
+      else if(attempt.recorder){attempt.recorder.stop();attempt.stream?.getTracks().forEach(track=>track.stop());}
+      else {releaseVoiceCapture(entry,attempt,true);voiceStatus('r42.voiceStopped');}
+    }catch{releaseVoiceCapture(entry,attempt,true);voiceStatus('r42.voiceError',true);}
+    if(entry.capture===attempt)attempt.stopTimer=setTimeout(()=>{if(entry.capture===attempt){releaseVoiceCapture(entry,attempt,true);voiceStatus('r42.voiceError',true);}},1500);
   }
   function stopDictation(){
     const old=speechSession;speechSession=null;
     if(old){stopVoiceCapture(old,true);cleanVoiceAudio(old);if(byId('voice-dialog').open)byId('voice-dialog').close();if(old.field.isConnected && !old.field.closest('[inert]'))old.field.focus({preventScroll:true});}
     syncDictationControls();
   }
-  function voiceContext(entry){return speechSession===entry && entry.generation===state.generation && entry.survey===state.workspace?.selected?.id && entry.field.isConnected && !entry.field.disabled && !entry.field.readOnly && entry.original===entry.field.value;}
+  const voiceTerms=[
+    ['ChatGPT','chat gpt','chat g p t','tchat gpt','شات جي بي تي','شات جيبيتي'],
+    ['GPT','g p t','جي بي تي'],['Claude','clod','كلود'],['Mistral','ميسترال','مسترال'],
+    ['Gemini','جيميني','جيميناي'],['DeepSeek','deep seek','ديب سيك'],['Llama','لاما'],['Ollama','أولاما']
+  ];
+  const voiceNameKey=value=>String(value).normalize('NFKD').replace(/\p{M}/gu,'').toLocaleLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+  function voiceDistance(a,b){
+    let row=Array.from({length:b.length+1},(_,i)=>i);
+    for(let i=0;i<a.length;i++){const next=[i+1];for(let j=0;j<b.length;j++)next.push(Math.min(next[j]+1,row[j+1]+1,row[j]+(a[i]===b[j]?0:1)));row=next;}return row[b.length];
+  }
+  function voiceModelCorrections(entry,text){
+    if(!/^(model-name-[1-4]|new-model-name)$/.test(entry.field.id) || !text.trim() || text.length>150)return [];
+    const key=voiceNameKey(text),terms=voiceTerms.map(([name,...aliases])=>({name,aliases}));
+    for(const model of state.modelCatalog || []){
+      const aliases=(Array.isArray(model.aliases)?model.aliases:typeof model.aliases==='string'?[model.aliases]:[])
+        .map(alias=>typeof alias==='string'?alias:alias?.value).filter(alias=>typeof alias==='string');
+      terms.push({name:model.name,aliases});
+    }
+    const names=new Map();
+    for(const term of terms){
+      if(typeof term.name!=='string' || term.name.length>150)continue;
+      const normalized=voiceNameKey(term.name), exact=[term.name,...term.aliases].some(alias=>voiceNameKey(alias)===key);
+      const fuzzy=!/\p{N}/u.test(key+normalized) && key.length>=4 && Math.abs(key.length-normalized.length)<=1 && voiceDistance(key,normalized)<=1;
+      if((exact || fuzzy) && term.name!==text.trim())names.set(term.name,exact?0:1);
+    }
+    return [...names].sort((a,b)=>a[1]-b[1] || a[0].localeCompare(b[0])).slice(0,8).map(([name])=>name);
+  }
+  function renderVoiceCorrections(entry){
+    const box=byId('voice-corrections');if(!box)return;
+    box.replaceChildren();const candidates=voiceModelCorrections(entry,byId('voice-transcript').value);
+    byId('voice-correction-label').hidden=!candidates.length;box.hidden=!candidates.length;
+    for(const name of candidates){
+      const button=document.createElement('button');button.type='button';button.className='rsp-button';button.textContent=name;button.disabled=Boolean(entry.capture);
+      button.addEventListener('click',()=>{if(!voiceContext(entry) || entry.capture)return;byId('voice-transcript').value=name;syncVoiceCapture(entry);byId('voice-transcript').focus();});box.append(button);
+    }
+  }
   function toggleDictation(id){
     const field=byId(id);if(!dictationFields.includes(id) || !field || field.disabled || field.readOnly || field.type==='password' || speechSession)return;
-    const label=document.querySelector('label[for="'+id+'"]')?.textContent.trim() || id;
-    speechSession={field,generation:state.generation,survey:state.workspace?.selected?.id,original:field.value,recognition:null,stream:null,recorder:null,recording:false};
-    byId('voice-field').textContent=label;byId('voice-transcript').value='';byId('voice-timer').textContent='0 s';byId('voice-language').value={fr:'fr-FR',en:'en-US',ar:'ar-MA'}[language] || 'fr-FR';
-    byId('voice-record').checked=false;byId('voice-insert').disabled=true;byId('voice-stop').disabled=true;byId('voice-restart').disabled=false;byId('voice-start').disabled=false;
-    const supported=Boolean(window.SpeechRecognition || window.webkitSpeechRecognition) && window.isSecureContext;
-    byId('voice-start').disabled=!supported;voiceStatus(supported?'r42.voiceReady':'r42.voiceUnsupported',!supported);byId('voice-dialog').showModal();syncDictationControls();
+    const entry={field,generation:state.generation,survey:state.workspace?.selected?.id,original:field.value,
+      selectionStart:field.selectionStart ?? field.value.length,selectionEnd:field.selectionEnd ?? field.value.length,capture:null,recording:false,pending:false};
+    speechSession=entry;byId('voice-field').textContent=document.querySelector('label[for="'+id+'"]')?.textContent.trim() || id;
+    byId('voice-transcript').value='';byId('voice-timer').textContent='0 s';byId('voice-language').value=voiceLanguage || ({fr:'fr-FR',en:'en-US',ar:'ar-MA'}[language] || 'fr-FR');
+    byId('voice-insertion').value=field.tagName==='TEXTAREA'?'insert':'replace';byId('voice-record').checked=false;
+    voiceStatus('r42.voiceReady');byId('voice-dialog').showModal();syncDictationControls();syncVoiceCapture(entry);
+    // The Dicter click is the user gesture. No microphone is started on page load.
+    startVoiceCapture();
   }
   async function startVoiceCapture(){
-    const entry=speechSession,Constructor=window.SpeechRecognition || window.webkitSpeechRecognition;
-    if(!entry || entry.pending || entry.recording || !Constructor || !window.isSecureContext)return;
+    const entry=speechSession;if(!entry || entry.capture)return;
     if(!voiceContext(entry)){stopDictation();return;}
-    cleanVoiceAudio(entry);entry.pending=true;entry.started=performance.now();
-    byId('voice-start').disabled=true;byId('voice-restart').disabled=true;byId('voice-language').disabled=true;byId('voice-record').disabled=true;byId('voice-insert').disabled=true;byId('voice-stop').disabled=false;
-    voiceStatus('r42.voicePermission');
-    const capture=Symbol();entry.capture=capture;
-    const current=()=>voiceContext(entry) && entry.capture===capture;
-    entry.ticker=setInterval(()=>{if(!voiceContext(entry)){stopDictation();return;}byId('voice-timer').textContent=Math.floor((performance.now()-entry.started)/1000)+' s';},250);
-    // Permission prompts cannot be aborted; a late stream is always stopped by the token check.
-    entry.limit=setTimeout(()=>{if(speechSession===entry){entry.capture=null;stopVoiceCapture(entry,true);voiceStatus('r42.voiceError',true);}},120000);
+    const audio=byId('voice-record').checked,Constructor=window.SpeechRecognition || window.webkitSpeechRecognition;
+    if(!window.isSecureContext || (!audio && !Constructor)){voiceStatus('r42.voiceUnsupported',true);syncVoiceCapture(entry);return;}
+    if(audio && (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder)){voiceStatus('r42.voiceAudioError',true);syncVoiceCapture(entry);return;}
+    cleanVoiceAudio(entry);
+    const attempt={started:performance.now(),recognition:null,stream:null,recorder:null,stopping:false};entry.capture=attempt;entry.pending=true;
+    const current=()=>voiceContext(entry) && entry.capture===attempt;
+    voiceStatus('r42.voicePermission');syncVoiceCapture(entry);
+    attempt.ticker=setInterval(()=>{if(!voiceContext(entry)){stopDictation();return;}byId('voice-timer').textContent=Math.floor((performance.now()-attempt.started)/1000)+' s';},250);
+    attempt.limit=setTimeout(()=>{if(current()){releaseVoiceCapture(entry,attempt,true);voiceStatus('r42.voiceTimeout',true);}},120000);
     try{
-      if(navigator.mediaDevices?.getUserMedia){
+      if(audio){
+        // Audio memo and speech recognition are mutually exclusive on every browser.
         const stream=await navigator.mediaDevices.getUserMedia({audio:true});
-        if(!current()){stream.getTracks().forEach(t=>t.stop());return;}
-        entry.stream=stream;
-        if(byId('voice-record').checked && window.MediaRecorder){
-          try{
-            const recorder=new MediaRecorder(stream),chunks=[];entry.recorder=recorder;
-            recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
-            recorder.onerror=()=>{if(current())voiceStatus('r42.voiceAudioError',true);};
-            recorder.onstop=()=>{if(!current() || !chunks.length)return;const blob=new Blob(chunks,{type:recorder.mimeType || chunks[0].type});if(!blob.size)return;entry.audioUrl=URL.createObjectURL(blob);byId('voice-audio').src=entry.audioUrl;byId('voice-audio').hidden=false;};
-            recorder.start();
-          }catch{voiceStatus('r42.voiceAudioError',true);}
-        }
+        if(!current()){stream.getTracks().forEach(track=>track.stop());return;}
+        attempt.stream=entry.stream=stream;
+        const recorder=new MediaRecorder(stream),chunks=[];attempt.recorder=entry.recorder=recorder;
+        recorder.ondataavailable=event=>{if(current() && event.data.size)chunks.push(event.data);};
+        recorder.onerror=()=>{if(current()){releaseVoiceCapture(entry,attempt,true);voiceStatus('r42.voiceAudioError',true);}};
+        recorder.onstop=()=>{
+          if(!current())return;
+          if(chunks.length){const blob=new Blob(chunks,{type:recorder.mimeType || chunks[0].type});if(blob.size){entry.audioUrl=URL.createObjectURL(blob);byId('voice-audio').src=entry.audioUrl;byId('voice-audio').hidden=false;}}
+          releaseVoiceCapture(entry,attempt);voiceStatus('r42.voiceMemoStopped');
+        };
+        recorder.start();entry.pending=false;entry.recording=true;voiceStatus('r42.voiceMemo');syncVoiceCapture(entry);return;
       }
-      if(!current())return;
-      const recognition=new Constructor();entry.recognition=recognition;recognition.lang=byId('voice-language').value;recognition.continuous=true;recognition.interimResults=true;
-      const prefix=byId('voice-transcript').value.trim();
-      recognition.onstart=()=>{if(current()){entry.pending=false;entry.recording=true;byId('voice-dialog').dataset.recording='true';voiceStatus('r42.voiceListening');}};
+      // Let SpeechRecognition request its own microphone. No getUserMedia preflight.
+      const recognition=new Constructor();attempt.recognition=entry.recognition=recognition;
+      recognition.lang=byId('voice-language').value;recognition.continuous=true;recognition.interimResults=true;
+      const prefix=byId('voice-transcript').value.trim();let hasResult=false;
+      recognition.onstart=()=>{if(!current())return;entry.pending=false;entry.recording=true;voiceStatus('r42.voiceListening');syncVoiceCapture(entry);};
       recognition.onresult=event=>{
         if(!current())return;
         const parts=[];for(let i=0;i<event.results.length;i++)parts.push(event.results[i][0].transcript);
-        byId('voice-transcript').value=[prefix,parts.join(' ')].filter(Boolean).join(' ');entry.hasResult=true;
+        const text=parts.join(' ').trim();hasResult ||= Boolean(text);
+        byId('voice-transcript').value=[prefix,text].filter(Boolean).join(' ').slice(0,4000);renderVoiceCorrections(entry);
       };
       recognition.onerror=event=>{
-        if(!current())return;entry.failed=true;
-        const key={'not-allowed':'voiceDenied','service-not-allowed':'voiceDenied','audio-capture':'voiceMissing','no-speech':'voiceNoSpeech','network':'voiceNetwork','language-not-supported':'voiceUnsupported','aborted':'voiceError'}[event.error] || 'voiceError';
-        entry.recognition=null;try{recognition.abort();}catch{}stopVoiceCapture(entry);voiceStatus('r42.'+key,true);
+        if(!current())return;
+        const key={'not-allowed':'voiceDenied','service-not-allowed':'voiceServiceDenied','audio-capture':'voiceMissing',
+          'no-speech':'voiceNoSpeech','network':'voiceNetwork','language-not-supported':'voiceLanguageUnsupported',
+          'phrases-not-supported':'voiceUnsupported','aborted':'voiceError'}[event.error] || 'voiceError';
+        releaseVoiceCapture(entry,attempt,true);voiceStatus('r42.'+key,true);
       };
-      recognition.onend=()=>{if(!current())return;entry.recognition=null;stopVoiceCapture(entry);if(!entry.failed)voiceStatus(entry.hasResult?'r42.voiceStopped':'r42.voiceNoSpeech',!entry.hasResult);};
+      recognition.onend=()=>{if(!current())return;releaseVoiceCapture(entry,attempt);voiceStatus(hasResult?'r42.voiceStopped':'r42.voiceNoSpeech',!hasResult);};
       recognition.start();
     }catch(error){
-      if(!current())return;entry.capture=null;stopVoiceCapture(entry,true);voiceStatus('r42.'+({NotAllowedError:'voiceDenied',NotFoundError:'voiceMissing',NotReadableError:'voiceMissing',SecurityError:'voiceDenied'}[error.name] || 'voiceError'),true);
+      if(!current())return;
+      releaseVoiceCapture(entry,attempt,true);
+      voiceStatus('r42.'+({NotAllowedError:'voiceDenied',NotFoundError:'voiceMissing',NotReadableError:'voiceMissing',SecurityError:'voiceDenied',NotSupportedError:'voiceUnsupported'}[error.name] || 'voiceError'),true);
     }
   }
   function initVoiceDialog(){
-    const wrapper=document.createElement('div');wrapper.innerHTML='<dialog id="voice-dialog" aria-labelledby="voice-heading" aria-describedby="voice-privacy"><h2 id="voice-heading" data-i18n="r42.voice"></h2><p id="voice-field"></p><label for="voice-language" data-i18n="r42.voiceLanguage"></label><select id="voice-language" class="rsp-form__select"><option value="fr-FR">Français · France</option><option value="en-US">English · US</option><option value="en-GB">English · UK</option><option value="ar-MA">العربية · المغرب</option><option value="ar-SA">العربية · السعودية</option></select><p id="voice-privacy" class="rsp-form__help" data-i18n="r42.voicePrivacy"></p><label class="rsp-checkbox"><input id="voice-record" type="checkbox"><span data-i18n="r42.voiceRecord"></span></label><div class="voice-live"><span class="voice-dot" aria-hidden="true"></span><span id="voice-timer" role="timer">0 s</span></div><p id="voice-status" role="status" aria-live="polite"></p><label for="voice-transcript" data-i18n="r42.voiceTranscript"></label><textarea id="voice-transcript" class="rsp-form__input" dir="auto" maxlength="4000"></textarea><audio id="voice-audio" controls hidden></audio><div class="rsp-dialog__footer"><button id="voice-start" type="button" class="rsp-button" data-i18n="r42.voiceStart"></button><button id="voice-stop" type="button" class="rsp-button" data-i18n="r42.voiceStop" disabled></button><button id="voice-restart" type="button" class="rsp-button" data-i18n="r42.voiceRestart"></button><button id="voice-cancel" type="button" class="rsp-button" data-i18n="r42.cancel"></button><button id="voice-insert" type="button" class="rsp-button rsp-button--primary" data-i18n="r42.voiceInsert" disabled></button></div></dialog>';
+    const wrapper=document.createElement('div');wrapper.innerHTML='<dialog id="voice-dialog" aria-labelledby="voice-heading" aria-describedby="voice-privacy"><h2 id="voice-heading" data-i18n="r42.voice"></h2><p id="voice-field"></p><label for="voice-language" data-i18n="r42.voiceLanguage"></label><div class="r42-field"><select id="voice-language" class="rsp-form__select"><option value="fr-FR">Français · France</option><option value="en-US">English · US</option><option value="en-GB">English · UK</option><option value="ar-MA">العربية · المغرب</option><option value="ar-SA">العربية · السعودية</option></select><button id="voice-english" type="button" class="rsp-button">English</button></div><p id="voice-privacy" class="rsp-form__help" data-i18n="r42.voicePrivacy"></p><label class="rsp-checkbox"><input id="voice-record" type="checkbox"><span data-i18n="r42.voiceRecord"></span></label><div class="voice-live"><span class="voice-dot" aria-hidden="true"></span><span id="voice-timer" role="timer">0 s</span></div><p id="voice-status" role="status" aria-live="polite"></p><label for="voice-transcript" data-i18n="r42.voiceTranscript"></label><textarea id="voice-transcript" class="rsp-form__input" dir="auto" maxlength="4000"></textarea><p id="voice-correction-label" data-i18n="r42.voiceCorrections" hidden></p><div id="voice-corrections" class="rsp-provider-buttons" aria-labelledby="voice-correction-label" hidden></div><label for="voice-insertion" data-i18n="r42.voiceInsertion"></label><select id="voice-insertion" class="rsp-form__select"><option value="replace" data-i18n="r42.voiceReplace"></option><option value="insert" data-i18n="r42.voiceAtCursor"></option></select><audio id="voice-audio" controls hidden></audio><div class="rsp-dialog__footer"><button id="voice-start" type="button" class="rsp-button" data-i18n="r42.voiceStart"></button><button id="voice-stop" type="button" class="rsp-button" data-i18n="r42.voiceStop" disabled></button><button id="voice-restart" type="button" class="rsp-button" data-i18n="r42.voiceRestart"></button><button id="voice-cancel" type="button" class="rsp-button" data-i18n="r42.cancel"></button><button id="voice-insert" type="button" class="rsp-button rsp-button--primary" data-i18n="r42.voiceInsert" disabled></button></div></dialog>';
     document.body.append(wrapper.firstChild);
     byId('voice-start').addEventListener('click',startVoiceCapture);
-    byId('voice-stop').addEventListener('click',()=>{const entry=speechSession;if(!entry)return;if(entry.pending){entry.capture=null;stopVoiceCapture(entry,true);voiceStatus('r42.voiceStopped');}else {stopVoiceCapture(entry);voiceStatus('r42.voiceStopped');}});
-    byId('voice-restart').addEventListener('click',()=>{const entry=speechSession;if(!entry)return;entry.capture=null;stopVoiceCapture(entry,true);cleanVoiceAudio(entry);entry.failed=false;entry.hasResult=false;byId('voice-transcript').value='';startVoiceCapture();});
+    byId('voice-stop').addEventListener('click',()=>stopVoiceCapture(speechSession));
+    byId('voice-restart').addEventListener('click',()=>{const entry=speechSession;if(!entry || entry.capture)return;cleanVoiceAudio(entry);byId('voice-transcript').value='';startVoiceCapture();});
     byId('voice-cancel').addEventListener('click',stopDictation);
-    byId('voice-dialog').addEventListener('cancel',e=>{e.preventDefault();stopDictation();});
+    byId('voice-dialog').addEventListener('cancel',event=>{event.preventDefault();stopDictation();});
     byId('voice-dialog').addEventListener('close',()=>{if(speechSession)stopDictation();});
-    byId('voice-transcript').addEventListener('input',()=>{byId('voice-insert').disabled=Boolean(speechSession?.recording || speechSession?.pending) || !byId('voice-transcript').value.trim();});
-    byId('voice-language').addEventListener('change',()=>{if(speechSession){speechSession.capture=null;stopVoiceCapture(speechSession,true);voiceStatus('r42.voiceReady');}});
+    byId('voice-transcript').addEventListener('input',()=>{if(speechSession)syncVoiceCapture(speechSession);});
+    byId('voice-language').addEventListener('change',()=>{voiceLanguage=byId('voice-language').value;if(speechSession){stopVoiceCapture(speechSession,true);voiceStatus('r42.voiceReady');}});
+    byId('voice-english').addEventListener('click',()=>{voiceLanguage='en-US';byId('voice-language').value=voiceLanguage;voiceStatus('r42.voiceReady');});
+    byId('voice-record').addEventListener('change',()=>{if(speechSession){cleanVoiceAudio(speechSession);syncVoiceCapture(speechSession);voiceStatus(byId('voice-record').checked?'r42.voiceMemoReady':'r42.voiceReady');}});
     byId('voice-insert').addEventListener('click',()=>{
-      const entry=speechSession;if(!entry || entry.recording || entry.pending || !voiceContext(entry))return;
+      const entry=speechSession;if(!entry || entry.capture || !voiceContext(entry))return;
       const text=byId('voice-transcript').value.trim();if(!text)return;
-      const next=[entry.original.trim(),text].filter(Boolean).join(' '),field=entry.field;
+      const field=entry.field, replace=byId('voice-insertion').value==='replace';
+      const start=replace?0:entry.selectionStart,end=replace?entry.original.length:entry.selectionEnd;
+      const next=entry.original.slice(0,start)+text+entry.original.slice(end);
       stopDictation();field.value=field.maxLength>0?next.slice(0,field.maxLength):next;
       field.dispatchEvent(new Event('input',{bubbles:true}));field.dispatchEvent(new Event('change',{bubbles:true}));field.focus();
+      const cursor=Math.min(start+text.length,field.value.length);try{field.setSelectionRange(cursor,cursor);}catch{}
     });
-    window.addEventListener('pagehide',stopDictation);document.addEventListener('visibilitychange',()=>{if(document.hidden && speechSession){speechSession.capture=null;stopVoiceCapture(speechSession,true);}});
+    window.addEventListener('pagehide',stopDictation);
+    document.addEventListener('visibilitychange',()=>{if(document.hidden && speechSession){stopVoiceCapture(speechSession,true);voiceStatus('r42.voiceError',true);}});
   }
 
   let registrationPending = false;
