@@ -3,7 +3,7 @@
 <html lang="fr" dir="ltr">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; media-src blob:; img-src 'self' data:; connect-src https://artificialinquiries7b.alwaysdata.net/nv/; script-src 'sha256-zvZXuFYOiAfXwnQL2GpJ6AgWm9X3lRm3E740Xp+gfnM='; style-src 'sha256-/Lgm8rholnFYMfr+KiZuXdWe3oId4eQchSTNG8mRk/k='">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; media-src blob:; img-src 'self' data:; connect-src https://artificialinquiries7b.alwaysdata.net/nv/; script-src 'sha256-CHci1Gx4V2DMTRgejSc8AUTEPpO7vz/P6gDxztLGkeQ='; style-src 'sha256-/Lgm8rholnFYMfr+KiZuXdWe3oId4eQchSTNG8mRk/k='">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="Gestion des réponses Artificial Inquiries avec l’API Omeka S commune." data-i18n-content="app.description">
@@ -2518,6 +2518,7 @@ body[data-nav-collapsed=true] .rsp-nav{transform:translateX(-100%)}body[dir=rtl]
     if(byId('saved-details'))byId('saved-details').hidden=!state.modelSelection;
   }
   function syncNavigation() {
+    const documentationLink=byId('documentation-link');if(documentationLink)documentationLink.href='documentation.html?lang='+language;
     if(!navigationReady)return;
     byId('nav-login').hidden=state.professor;document.body.dataset.auth=state.professor?'member':'guest';
     byId('export-panel').hidden=!state.professor;
@@ -2539,7 +2540,7 @@ body[data-nav-collapsed=true] .rsp-nav{transform:translateX(-100%)}body[dir=rtl]
     const exerciseMessage=document.createElement('p');exerciseMessage.id='exercise-message';exerciseMessage.setAttribute('role','status');byId('exercise-list').before(exerciseMessage);
     const breadcrumb=document.createElement('p');breadcrumb.id='pane-breadcrumb';breadcrumb.className='rsp-breadcrumb';
     const context=document.createElement('div');context.className='r42-context';context.innerHTML='<strong data-i18n="new.currentExercise"></strong><small id="context-survey"></small><small id="context-participant"></small>';context.querySelector('strong').textContent=tr('new.currentExercise');main.prepend(breadcrumb,context);
-    const labels=paneIds.map((id,i)=>{const li=document.createElement('li'),a=document.createElement('a');a.href='#'+id;a.dataset.navTarget=id;a.dataset.number=id==='models-panel'?'7B':String(i+1).padStart(2,'0');a.dataset.i18n=paneLabel(id);a.textContent=tr(paneLabel(id));li.append(a);return li;});
+    const labels=paneIds.map((id,i)=>{const li=document.createElement('li'),a=document.createElement('a');if(id==='documentation-pane'){a.id='documentation-link';a.href='documentation.html?lang='+language;}else{a.href='#'+id;a.dataset.navTarget=id;}a.dataset.number=id==='models-panel'?'7B':String(i+1).padStart(2,'0');a.dataset.i18n=paneLabel(id);a.textContent=tr(paneLabel(id));li.append(a);return li;});
     nav.querySelector('ul').replaceChildren(...labels);
     const caption=document.createElement('p');caption.className='nav-caption';caption.dataset.i18n='r42.workspace';caption.textContent=tr('r42.workspace');nav.prepend(caption);
     const current=document.createElement('p');current.className='nav-current';current.dataset.i18n='new.currentExercise';current.textContent=tr('new.currentExercise');nav.prepend(current);

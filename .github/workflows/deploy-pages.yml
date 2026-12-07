@@ -24,6 +24,8 @@ jobs:
           python3 - <<'PY'
           from pathlib import Path
           import os
+          import base64
+          import hashlib
           import re
           import shutil
           import subprocess
@@ -56,9 +58,6 @@ jobs:
                       self.scripts.append(''.join(self.content))
                       self.in_script = False
 
-          source = Path('response.html')
-          if source.is_symlink() or not source.is_file():
-              raise SystemExit('Missing root response.html or unexpected symbolic link')
           forbidden = re.compile(
               r'OMEKA_KEY_|BEGIN (?:RSA |OPENSSH )?PRIVATE KEY|'
               r'\$argon2|\bghp_[A-Za-z0-9]{30,}|\bAKIA[A-Z0-9]{16}|'
@@ -67,28 +66,40 @@ jobs:
               r'''(?:key_identity|key_credential)["']?\s*[:=]\s*["'][^"']+["']''',
               re.I,
           )
-          page = source.read_text(encoding='utf-8-sig')
-          if not page.lstrip().upper().startswith('<!DOCTYPE HTML>'):
-              raise SystemExit('Missing HTML doctype')
-          if forbidden.search(page):
-              raise SystemExit('Potential secret detected; publishing blocked')
-          parser = PublicHTML()
-          parser.feed(page)
-          if len(parser.scripts) != 1:
-              raise SystemExit('Expected one integrated JavaScript bundle')
-          # Parameter names are legitimate; pre-filled credential inputs are not.
-          class CredentialInputs(HTMLParser):
-              def handle_starttag(self, tag, attrs):
-                  values = dict(attrs)
-                  if tag == 'input' and values.get('id') in {'key-identity', 'key-credential'} and values.get('value'):
-                      raise SystemExit('Pre-filled API key detected; publishing blocked')
-          CredentialInputs().feed(page)
-          subprocess.run(['node', '--check', '--input-type=commonjs'], input=parser.scripts[0], text=True, encoding='utf-8', check=True)
-          if '<style>' not in page or '<script>' not in page:
-              raise SystemExit('The prebuilt interface must contain its CSS and JavaScript')
+          sources = (Path('response.html'), Path('documentation.html'))
+          for source in sources:
+              if source.is_symlink() or not source.is_file():
+                  raise SystemExit('Missing public HTML or unexpected symbolic link')
+              page = source.read_text(encoding='utf-8-sig')
+              if not page.lstrip().upper().startswith('<!DOCTYPE HTML>'):
+                  raise SystemExit('Missing HTML doctype')
+              if forbidden.search(page):
+                  raise SystemExit('Potential secret detected; publishing blocked')
+              parser = PublicHTML()
+              parser.feed(page)
+              if len(parser.scripts) != 1:
+                  raise SystemExit('Expected one integrated JavaScript bundle')
+              # Parameter names are legitimate; pre-filled credential inputs are not.
+              class CredentialInputs(HTMLParser):
+                  def handle_starttag(self, tag, attrs):
+                      values = dict(attrs)
+                      if tag == 'input' and values.get('id') in {'key-identity', 'key-credential'} and values.get('value'):
+                          raise SystemExit('Pre-filled API key detected; publishing blocked')
+              CredentialInputs().feed(page)
+              subprocess.run(['node', '--check', '--input-type=commonjs'], input=parser.scripts[0], text=True, encoding='utf-8', check=True)
+              if '<style>' not in page or '<script>' not in page:
+                  raise SystemExit('The prebuilt interface must contain its CSS and JavaScript')
+              for tag in ('script', 'style'):
+                  blocks = re.findall(r'<' + tag + r'>(.*?)</' + tag + r'>', page, re.S)
+                  if len(blocks) != 1:
+                      raise SystemExit('Expected one inline block per type')
+                  digest = base64.b64encode(hashlib.sha256(blocks[0].encode('utf-8')).digest()).decode('ascii')
+                  if tag + "-src 'sha256-" + digest + "'" not in page:
+                      raise SystemExit('CSP hash mismatch; publishing blocked')
           # This directory is outside the checkout. Never upload the repository root.
           public = Path(tempfile.mkdtemp(prefix='pages-', dir=os.environ['RUNNER_TEMP']))
-          shutil.copyfile(source, public / 'response.html')
+          for source in sources:
+              shutil.copyfile(source, public / source.name)
           index = (
               '<!DOCTYPE html>\n<html lang="fr"><head><meta charset="utf-8">'
               '<meta name="viewport" content="width=device-width, initial-scale=1">'
@@ -98,11 +109,11 @@ jobs:
               '</body></html>\n'
           )
           (public / 'index.html').write_text(index, encoding='utf-8')
-          if {p.name for p in public.iterdir()} != {'response.html', 'index.html'}:
+          if {p.name for p in public.iterdir()} != {'response.html', 'documentation.html', 'index.html'}:
               raise SystemExit('Unexpected public artifact contents')
           with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as output:
               output.write('artifact_path=' + str(public) + '\n')
-          print('Prepared response.html and generated redirect only; no repository files copied')
+          print('Prepared response.html, documentation.html and generated redirect only; no other repository files copied')
           PY
       - uses: actions/upload-pages-artifact@v3
         with:
